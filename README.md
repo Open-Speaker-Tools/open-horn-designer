@@ -81,7 +81,7 @@ Then: choose an enclosure type, pick a driver, move the sliders. The curve follo
 
 ![Screen recording: requirements for a tapped horn are entered, the search finds four proposals, one is applied](docs/images/en/search.gif)
 
-Most simulators calculate the box you enter. This one also finds it. Say what the box has to do: frequency range, volume, level, ripple, air velocity, impedance. The search returns several proposals that **meet every limit and can be built**, from the loudest to the smallest.
+Most simulators calculate the box you enter. This one also finds it. Decide what the box has to do: frequency range, volume, level, ripple, air velocity, impedance. The search returns several proposals that **meet every limit and can be built**, from the loudest to the smallest.
 
 In the recording, a tapped horn for a B&C 15DS100ND shrinks from 326 to 125 litres. Ripple between 40 and 100 Hz drops from 6.9 to 1.2 dB, and the maximum level is only 0.8 dB lower.
 

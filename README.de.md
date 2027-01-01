@@ -81,7 +81,7 @@ Danach: Bauform wählen, Treiber aussuchen, Regler schieben. Die Kurve folgt sof
 
 ![Bildschirmaufnahme: Vorgaben für ein Tapped Horn eintragen, die Suche findet vier Vorschläge, einer wird übernommen](docs/images/de/search.gif)
 
-Die meisten Simulatoren rechnen die Box, die du eingibst. Dieser findet sie auch. Sag, was die Box können muss: Frequenzbereich, Volumen, Pegel, Welligkeit, Luftgeschwindigkeit, Impedanz. Die Suche liefert mehrere Vorschläge, die **alle Vorgaben einhalten und sich bauen lassen**, vom lautesten bis zum kleinsten.
+Die meisten Simulatoren rechnen die Box, die du eingibst. Dieser findet sie auch. Entscheide, was die Box können muss: Frequenzbereich, Volumen, Pegel, Welligkeit, Luftgeschwindigkeit, Impedanz. Die Suche liefert mehrere Vorschläge, die **alle Vorgaben einhalten und sich bauen lassen**, vom lautesten bis zum kleinsten.
 
 In der Aufnahme schrumpft ein Tapped Horn für einen B&C 15DS100ND von 326 auf 125 Liter. Die Welligkeit zwischen 40 und 100 Hz sinkt von 6,9 auf 1,2 dB, und der Maximalpegel ist nur 0,8 dB niedriger.
 

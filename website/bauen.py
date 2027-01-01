@@ -164,7 +164,7 @@ for s, T in SPRACHEN.items():
 <body>
 <div class="buehne">
 <header class="breit"><a class="marke" href="./"><img src="{w}logo.svg" width="36" height="36" alt="">Open Horn Designer</a><ul>{links(T['nav'])}{sprachen}</ul></header>
-<div class="breit held"><h1>{T['h1']}</h1><p>{T['vor']}</p>
+<div class="breit held"><h1>{T['h1']}</h1><p>{f(T['vor'])}</p>
 <div class="tun">{laden}{stern if da else ''}<span>{f(T['tun_da' if da else 'tun_fehlt'])}</span></div></div>
 </div>
 <main>
