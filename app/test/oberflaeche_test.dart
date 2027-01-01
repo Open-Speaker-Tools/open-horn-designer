@@ -945,6 +945,22 @@ void main() {
     for (final x in [a, b, c]) x.dispose();
   });
 
+  testWidgets('Der Knopf „Paraflex“ öffnet PH1 bis PH4, die vereinfachte steht unter „Weitere“', (t) async {
+    final a = await starte(t);
+    expect(find.text('Paraflex, vereinfacht'), findsNothing);
+    await druecke(t, find.text('Paraflex'));
+    expect((a.entwurf['type'], block(a.entwurf)['art']), ('ph', 1));
+    final l5 = block(a.entwurf)['l5'];
+    await druecke(t, find.text('PH1'));
+    await druecke(t, find.text('PH3').last);
+    expect(block(a.entwurf)['art'], 3);
+    expect(block(a.entwurf)['l5'], isNot(l5), reason: 'PH3 hat eigene Startmaße');
+    a.zurueck();
+    expect((block(a.entwurf)['art'], block(a.entwurf)['l5']), (1, l5));
+    expect(bauformen.keys.take(hauptformen), contains('ph'));
+    expect(bauformen.keys.skip(hauptformen), contains('pf'));
+  });
+
   testWidgets('Optimieren: Vorschläge halten die Vorgaben ein und lassen sich übernehmen', (t) async {
     final a = await starte(t);
     Future<void> setze(String name, String wert) async {

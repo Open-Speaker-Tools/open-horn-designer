@@ -77,6 +77,27 @@ Json auslegen(Json d0, [double f = 40]) {
   return pruefe(d);
 }
 
+/// Ausgelegte Paraflex je Art fuer einen 18-Zoeller (18SW115ND, Sd 1210 cm²), nutzbar ab etwa 35 Hz, glatt bis 150 Hz und ohne Loch bis 200 Hz.
+/// So gesucht, dass auch kein schmaler Ausloeschpunkt in den Nutzbereich faellt, den ein Rechner ohne Verluste als Nadel zeigt.
+/// S1, S6, L5, S8, L6, S9, L7 und die vier Hornabschnitte (Endflaeche, Laenge), alle parabolisch.
+const _paraflex = <int, (List<num>, List<(num, num)>)>{
+  1: ([899, 1809, 23.5, 243, 34.5, 243, 64.4], [(802, 9.8), (2268, 27.9), (377, 10.6), (1867, 72)]),
+  2: ([247, 1325, 10.8, 265, 55.7, 243, 57], [(1629, 24.6), (2762, 8.7), (555, 8.7), (1645, 85.2)]),
+  3: ([272, 243, 25.1, 2085, 45.3, 265, 45.9], [(240, 8.1), (291, 76.7), (255, 13.3), (2057, 67.1)]),
+  4: ([359, 272, 17.6, 686, 36.8, 1399, 11.2], [(1791, 47.6), (428, 9.9), (465, 89.6), (2245, 8.6)]),
+};
+
+/// Startmasse der Paraflex [art] (1 bis 4) fuer die Membranflaeche [sd] (cm², alle Treiber zusammen).
+/// Die Laengen bestimmen die Abstimmung und bleiben, die Flaechen wachsen mit der Membran.
+Json paraflexStart(int art, double sd) {
+  final ([s1, s6, l5, s8, l6, s9, l7], segs) = _paraflex[art]!;
+  double f(num x) => m.max(1, double.parse((x * sd / 1210).toStringAsFixed(0)));
+  return {
+    'a0': f(s1), 'art': art, 's6': f(s6), 'l5': l5, 's8': f(s8), 'l6': l6, 's9': f(s9), 'l7': l7, //
+    'segs': [for (final (s, l) in segs) <String, dynamic>{'s': f(s), 'l': l, 'form': 'par'}],
+  };
+}
+
 final _laenge = RegExp(r'^(l\d|lrc|lp|pl|pb|ph|tal|d|ls|ll|le)$'), _flaeche = RegExp(r'^(a\d|ap|pa|atc|s\d|ss|sl|sm|sp)$'), _volumen = RegExp(r'^(v\d|vb|vr|vf|vrc|vtc|vc)$');
 
 /// Alle Laengen mal [k], Flaechen mal k², Volumen mal k³. Der Treiber bleibt.

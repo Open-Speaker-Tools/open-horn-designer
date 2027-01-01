@@ -1,8 +1,8 @@
 name: Prüfen und bauen
 
 # Tests laufen bei jeder Änderung auf main und bei Pull Requests.
-# Gebaut wird nur auf Knopfdruck (Actions, „Run workflow“) oder bei einer Versionsmarke wie v0.1.0.
-# Eine Versionsmarke oder die Angabe „version“ beim Knopfdruck legt einen Release-ENTWURF an. Veröffentlicht wird er von Hand.
+# Gebaut wird nur auf Knopfdruck (Actions, „Run workflow“). Die Angabe „version“ legt dabei einen Release-ENTWURF an.
+# Veröffentlicht wird er von Hand. Die Marke, die dabei entsteht, startet absichtlich keinen zweiten Bau.
 on:
   workflow_dispatch:
     inputs:
@@ -14,7 +14,6 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ['v*']
 
 permissions:
   contents: read
@@ -51,9 +50,9 @@ jobs:
           (cd app && flutter pub get --enforce-lockfile)
       - name: Version des Releases passt zur App
         # Sonst meldet die App ihre eigene Version für immer als neu
-        if: runner.os == 'Linux' && (startsWith(github.ref, 'refs/tags/v') || (inputs.version != '' && inputs.version != '-'))
+        if: runner.os == 'Linux' && inputs.version != '' && inputs.version != '-'
         env:
-          MARKE: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
+          MARKE: v${{ inputs.version }}
         run: |
           app=$(sed -nE 's/^version: ([0-9.]+).*/\1/p' app/pubspec.yaml)
           test "${MARKE#v}" = "$app" || { echo "::error::Release ${MARKE#v}, aber in app/pubspec.yaml steht $app"; exit 1; }
@@ -66,7 +65,7 @@ jobs:
 
   windows:
     name: Windows-App
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch'
     needs: pruefen
     runs-on: windows-latest
     timeout-minutes: 45
@@ -140,7 +139,7 @@ jobs:
 
   mac:
     name: Mac-App
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch'
     needs: pruefen
     runs-on: macos-26-intel # Apple-Chip-Rechner sind bei GitHub oft nicht frei. Die App enthält trotzdem beide Bauarten.
     timeout-minutes: 45
@@ -186,7 +185,7 @@ jobs:
 
   linux:
     name: Linux-App
-    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch'
     needs: pruefen
     runs-on: ubuntu-22.04 # Absichtlich alt: Was hier gebaut ist, läuft auch auf neueren Systemen, umgekehrt nicht.
     timeout-minutes: 45
@@ -230,7 +229,7 @@ jobs:
 
   release:
     name: Release-Entwurf
-    if: startsWith(github.ref, 'refs/tags/v') || (inputs.version != '' && inputs.version != '-')
+    if: inputs.version != '' && inputs.version != '-'
     needs: [windows, mac, linux]
     runs-on: ubuntu-latest
     permissions:
@@ -245,7 +244,7 @@ jobs:
       - name: Entwurf anlegen
         env:
           GH_TOKEN: ${{ github.token }}
-          MARKE: ${{ inputs.version && format('v{0}', inputs.version) || github.ref_name }}
+          MARKE: v${{ inputs.version }}
         # Nicht als Pre-release anlegen: Die Download-Knöpfe der Webseite nutzen releases/latest, das überspringt Pre-releases.
         # Ein Entwurf ist nur für Mitwirkende sichtbar. Fehlt die Marke noch, entsteht sie erst beim Veröffentlichen.
         # Die Neuerungen stehen oben, die App zeigt alles bis zur Trennlinie (---) an.

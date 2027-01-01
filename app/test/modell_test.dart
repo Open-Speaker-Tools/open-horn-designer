@@ -23,7 +23,9 @@ void main() {
 
     for (final f in jsonDecode(File('test/daten/prototyp.json').readAsStringSync()) as List) {
       final t = f['t'] as String, drv = (f['drv'] as Json)..['wiring'] = 'parallel';
-      final d = neuerEntwurf('t', t, drv), r = rein(d), e = kennwerte(r);
+      // Die Paraflex startet inzwischen mit ausgelegten Maßen, der Prototyp hatte die Platzhalter
+      final ph = typen['ph']!, alt = {for (final x in ph.felder.entries) x.key: x.value.standard, 'segs': standardSegs(ph.segs!)};
+      final d = neuerEntwurf('t', t, drv, masse: t == 'ph' ? alt : null), r = rein(d), e = kennwerte(r);
       nah(e.z.f3, f['f3'], '$t f3');
       nah(e.z.bezug, f['ref'], '$t Pegel');
       nah(e.z.welligkeit, f['ripple'], '$t Welligkeit');
@@ -47,6 +49,30 @@ void main() {
         expect([for (final h in auffaelligkeiten(x, y)) h.$1], q['h'], reason: '$wo Hinweise');
       }
     }
+  });
+
+  test('Paraflex startet mit ausgelegten Maßen, passend zu Treiber und Art', () {
+    for (final name in ['18SW115ND', '15LEX1600ND', '12NDL88ND', '6ND430']) {
+      final d = neuerEntwurf('t', 'ph', db.firstWhere((t) => t.name.contains(name)).drv);
+      for (final art in [1, 2, 3, 4]) {
+        final vorher = block(d)['art'] as int;
+        block(d)['art'] = art;
+        startmasse(d, vorher: vorher);
+        final z = kennwerte(rein(d)).z;
+        expect(z.welligkeit, lessThan(3), reason: '$name PH$art');
+        expect(z.f3, lessThan(40), reason: '$name PH$art');
+        // Kein Loch: kein Punkt liegt deutlich unter seinen Nachbarn in 1 Hz Abstand
+        final k = kurven(rein(d), [for (var f = 35.0; f < 200; f += .1) f]).spl;
+        for (var i = 10; i < k.length - 10; i++) expect(k[i], greaterThan((k[i - 10] + k[i + 10]) / 2 - 2), reason: '$name PH$art, ${35 + i / 10} Hz');
+      }
+    }
+    // Eigene Maße bleiben beim Wechsel der Art
+    final d = neuerEntwurf('t', 'ph', db.first.drv);
+    block(d)
+      ..['l6'] = 77
+      ..['art'] = 3;
+    startmasse(d, vorher: 1);
+    expect((block(d)['l6'], block(d)['l5']), (77, 23.5));
   });
 
   test('Alle Diagramme liefern endliche Werte, alle Dateien gehen hin und zurück', () {

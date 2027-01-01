@@ -86,6 +86,7 @@ Widget wahlzeile(BuildContext c, App a, String name, String pfad, List<(Object, 
     Auswahl<Object>(w, liste, (v, t) {
       a.versuche('${name.split(' (').first}: $t', (d) {
         setzeWert(d, pfad, v);
+        if (pfad == 'ph.art') startmasse(d, vorher: w as int);
         final q = RegExp(r'^env\.filter\.(hp|lp)\.art$').firstMatch(pfad)?[1];
         if (q == null) return;
         // Steilheit auf die naechste legen, die es bei dieser Art gibt
@@ -95,6 +96,8 @@ Widget wahlzeile(BuildContext c, App a, String name, String pfad, List<(Object, 
     }, name: name, breite: schmal(c) ? 138 : 160),
   );
 }
+
+Widget _paraflexart(BuildContext c, App a) => wahlzeile(c, a, tr('Paraflex-Art'), 'ph.art', const [(1, 'PH1'), (2, 'PH2'), (3, 'PH3'), (4, 'PH4')]);
 
 bool _hatPort(String t) => t == 'br' || t == 'bp';
 
@@ -172,6 +175,7 @@ class ReglerSpalte extends StatelessWidget {
     return _Spalte([
       Karte(tr('Maße'), [
         if (_hatPort(t)) _portform(context, a),
+        if (t == 'ph') _paraflexart(context, a),
         for (final (i, s) in l.indexed) _Reglerzeile(a, d, s, erste: i == 0, key: ValueKey(s.id)),
         Hinweis(tr(erklaerung[t]!), rand: const EdgeInsets.only(top: 10, bottom: 12)),
       ]),
@@ -253,7 +257,7 @@ class AlleWerte extends StatelessWidget {
     Widget karte(String titel, List<String> l) {
       final fb = l.contains('d') ? abstimmung(rein(d)) : null;
       return Karte(titel, [
-        if (l.contains('art')) wahl(tr('Paraflex-Art'), 'ph.art', const [(1, 'PH1'), (2, 'PH2'), (3, 'PH3'), (4, 'PH4')]),
+        if (l.contains('art')) _paraflexart(context, a),
         if (l.contains('d')) _portform(context, a),
         for (final k in l)
           if (rest.remove(k) && !versteckt.contains(k)) wertzeile(context, a, werte[t]!.firstWhere((w) => w.pfad == '$t.$k')),

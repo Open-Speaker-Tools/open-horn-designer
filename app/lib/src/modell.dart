@@ -79,8 +79,22 @@ Json auffuellen(Json d) {
   return d;
 }
 
+/// Die festen Vorgaben der Paraflex sind nur Platzhalter. Solange niemand die Masse angefasst hat, gelten ausgelegte Startmasse,
+/// passend zum Treiber und zur Art. [vorher]: Art vor einem Wechsel.
+void startmasse(Json d, {int? vorher}) {
+  if (d['type'] != 'ph') return;
+  final b = block(d), art = zahl(b, 'art').toInt(), sd = zahl(d['drv'], 'sd') * zahl(d['drv'], 'n', 1);
+  bool gleich(Json v) => v.entries.every((e) => switch (e.value) {
+        final List l => l.length == (b[e.key] as List).length && l.indexed.every((x) => x.$2['s'] == b[e.key][x.$1]['s'] && x.$2['l'] == b[e.key][x.$1]['l'] && x.$2['form'] == b[e.key][x.$1]['form']),
+        final v => e.key == 'art' || v == b[e.key],
+      });
+  final t = typen['ph']!, platzhalter = <String, dynamic>{for (final e in t.felder.entries) e.key: e.value.standard, 'segs': standardSegs(t.segs!)};
+  if (gleich(platzhalter) || vorher != null && gleich(paraflexStart(vorher, sd))) b.addAll(paraflexStart(art, sd));
+}
+
 Json neuerEntwurf(String name, String typ, Json drv, {Json? masse, Json? luft}) {
   final d = auffuellen({'name': name, 'type': typ, 'drv': kopie(drv), 'src': herkunftDatenblatt()});
+  startmasse(d);
   if (masse != null) block(d).addAll(masse);
   if (luft != null) (d['env'] as Json).addAll(luft);
   return d;

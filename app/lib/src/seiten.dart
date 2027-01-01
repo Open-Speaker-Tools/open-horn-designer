@@ -640,7 +640,7 @@ class _Formenleiste extends StatelessWidget {
       decoration: const BoxDecoration(color: F.basis, border: Border(bottom: BorderSide(color: F.trenn))),
       child: Row(children: [
         for (final k in haupt) ...[
-          Expanded(flex: 40 + formName(k).length * 4, child: feld(FormBild(k, farbe: f(k == t)), formName(k), k == t, () => a.wechsleTyp(k))),
+          Expanded(flex: 40 + leistenName(k).length * 4, child: feld(FormBild(k, farbe: f(k == t)), leistenName(k), k == t, () => a.wechsleTyp(k))),
           SizedBox(width: s ? 6 : 8),
         ],
         Expanded(

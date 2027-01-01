@@ -14,7 +14,7 @@ const bauformen = <String, String>{
   'tl': 'Transmission Line',
   'horn': 'Basshorn',
   'th': 'Tapped Horn',
-  'pf': 'Paraflex',
+  'ph': 'Paraflex PH1 bis PH4',
   'pm': 'Passivmembran',
   'dbr': 'Doppel-Bassreflex',
   'abc': 'Doppelkammer-Reflex',
@@ -27,18 +27,21 @@ const bauformen = <String, String>{
   'bpc': 'Bandpass Sonderform C',
   'od': 'Horn, Treiber seitlich',
   'ch': 'Compound Horn',
-  'ph': 'Paraflex PH1 bis PH4',
+  'pf': 'Paraflex, vereinfacht',
 };
 
 /// Name der Bauform in der aktiven Sprache.
 String formName(String typ) => tr(bauformen[typ]!);
+
+/// Kurzer Name in der Leiste, wo der ganze nicht hinpasst.
+String leistenName(String typ) => typ == 'ph' ? tr('Paraflex') : formName(typ);
 
 /// So viele stehen direkt in der Leiste, der Rest unter "Weitere".
 const hauptformen = 7;
 const gruppen = <(String, List<String>)>[
   ('Gehäuse', ['pm', 'dbr', 'abc']),
   ('Bandpässe', ['bp6s', 'bp6p', 'bp8s', 'bp8p', 'bpa', 'bpb', 'bpc']),
-  ('Hörner', ['od', 'ch', 'ph']),
+  ('Hörner', ['od', 'ch', 'pf']),
 ];
 const geplant = 'Horn mit mehreren Treibern (Mittel- und Hochton in einem Horn), Ripol und offene Schallwand, Compound Horn mit weiteren Aufteilungen, Freier Baukasten (Kanäle und Kammern selbst verbinden)';
 
@@ -49,7 +52,7 @@ const erklaerung = <String, String>{
   'tl': 'Die Rückseite des Treibers läuft durch einen langen Kanal nach außen.',
   'horn': 'Mündung und Länge ziehen alle Abschnitte mit. Einzeln stellst du sie unter „Alle Werte“ ein.',
   'th': 'Der Treiber sitzt mit beiden Seiten im selben Horn, einmal am Anfang und einmal kurz vor der Mündung.',
-  'pf': 'Vorderseite über die Kammer in den langen Weg, Rückseite (Magnetseite) in den kurzen Weg, beide zu einer Mündung.',
+  'pf': 'Nur für eine erste Idee, mit wenigen Maßen und nicht gegen Hornresp geprüft. Vorderseite über die Kammer in den langen Weg, Rückseite (Magnetseite) in den kurzen Weg, beide zu einer Mündung.',
   'pm': 'Statt eines Ports schwingt eine Membran ohne Antrieb mit. Kein Luftrauschen, dafür Gewicht.',
   'dbr': 'Zwei Kammern hintereinander: Kammer 1 öffnet in Kammer 2, erst die nach außen.',
   'abc': 'Beide Kammern haben einen Kanal nach außen und sind zusätzlich verbunden.',
