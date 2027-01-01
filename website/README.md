@@ -13,6 +13,6 @@ Source of https://open-speaker-tools.github.io/open-horn-designer/, in English a
 - The warnings of Mac and Windows at the first start come from `docs/images/warning-*.png`. The section only appears with a release.
 - The number of drivers comes from the README files, the enclosure icons and names from the app.
 - The chat shows a real run over the MCP server, all calls are in the main README under “Ask an AI”. If the engine or the drivers change, run them again and update `texte.py`, the README files and the GIFs in `docs/images`.
-- The moving preview at the top of the main README files is a recording of this site (`docs/images/{en,de}/website.webp`). Record it again when the look of the site changes.
+- The picture at the top of the main README files is a screenshot of the start of this site, built with a release (`docs/images/{en,de}/website.webp`). Take it again when the look of the site changes.
 
 `.github/workflows/webseite.yml` publishes the site after every change on `main`. When a release is published, the site switches to the download buttons on its own. The buttons in the main README files always point to the latest release, so they only work once a release is published that is not a pre-release.

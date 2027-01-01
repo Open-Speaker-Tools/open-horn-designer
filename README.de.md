@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://open-speaker-tools.github.io/open-horn-designer/de/"><img src="docs/images/de/website.webp" alt="Die Webseite von Open Horn Designer: Startseite, Vorführungen der Suche und ein Gespräch mit einer KI"></a>
+<a href="https://open-speaker-tools.github.io/open-horn-designer/de/"><img src="docs/images/de/website.webp" alt="Die Webseite von Open Horn Designer: die kostenlose Hornresp-Alternative für Mac, Windows und Linux"></a>
 
 ### [Alle Vorführungen auf der Webseite ansehen](https://open-speaker-tools.github.io/open-horn-designer/de/)
 
