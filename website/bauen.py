@@ -124,6 +124,7 @@ for s, T in SPRACHEN.items():
     breite, hoehe, stand = int.from_bytes(vorschau[16:20]), int.from_bytes(vorschau[20:24]), hashlib.sha256(vorschau).hexdigest()[:8]
     datei = lambda name: f'{REPO}/releases/download/{marke}/{name}'
     stern = f'<a class="knopf leer" href="{REPO}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>{T["stern"]}</a>'
+    gruppe = f'<a class="knopf leer gruppe" href="{DISCORD}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5.6 19.5c0-4 2.7-6.6 6.4-6.6s6.4 2.6 6.4 6.6z"/><circle cx="4.6" cy="9.6" r="2.4"/><path d="M0 17.6c0-3 1.8-4.9 4.6-4.9.8 0 1.5.2 2.1.5-1.6 1.1-2.5 2.6-2.7 4.4z"/><circle cx="19.4" cy="9.6" r="2.4"/><path d="M24 17.6c0-3-1.8-4.9-4.6-4.9-.8 0-1.5.2-2.1.5 1.6 1.1 2.5 2.6 2.7 4.4z"/></svg>{T["mitmachen"][2]}</a>'
     laden = f'<a class="knopf" href="{datei("open-horn-designer.dmg")}">{T["mac"]}</a><a class="knopf" href="{datei("open-horn-designer-setup.exe")}">{T["windows"]}</a><a class="knopf" href="{datei("open-horn-designer-x86_64.AppImage")}">{T["linux"]}</a>' if da else f'<a class="knopf" href="{REPO}">{T["knopf_fehlt"]}</a>'
     karten = lambda k, klein='': f(karussell(T[k], s, w, T, spiel, klein))
     schritte = ''.join(f'<li><b>{a}</b><p>{f(b)}</p></li>' for a, b in T['einrichten'][1])
@@ -166,7 +167,7 @@ for s, T in SPRACHEN.items():
 <div class="buehne">
 <header class="breit"><a class="marke" href="./"><img src="{w}logo.svg" width="36" height="36" alt="">Open Horn Designer</a><ul>{links(T['nav'])}{sprachen}</ul></header>
 <div class="breit held"><h1>{T['h1']}</h1><p>{f(T['vor'])}</p>
-<div class="tun">{laden}{stern if da else ''}<span>{f(T['tun_da' if da else 'tun_fehlt'])}</span></div></div>
+<div class="tun">{laden}{stern if da else ''}{gruppe}<span>{f(T['tun_da' if da else 'tun_fehlt'])}</span></div></div>
 </div>
 <main>
 <div class="breit gross">{bild('entwurf', s, w, 2720, 1760, T['bild_entwurf'], True)}<div class="text quer">{kopf('entwurf')}</div>{karten('entwerfen')}</div>
