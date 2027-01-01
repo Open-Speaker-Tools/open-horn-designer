@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Manual (English)
+    url: https://github.com/Open-Speaker-Tools/open-horn-designer/blob/main/docs/en/manual.md
+    about: Installing, first steps and all functions.
+  - name: Anleitung (Deutsch)
+    url: https://github.com/Open-Speaker-Tools/open-horn-designer/blob/main/docs/de/anleitung.md
+    about: Installieren, erste Schritte und alle Funktionen auf Deutsch.

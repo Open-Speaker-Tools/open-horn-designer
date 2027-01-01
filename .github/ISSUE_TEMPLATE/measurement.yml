@@ -1,0 +1,23 @@
+name: Measurement / Messung
+description: Share the measurement of a finished box. Die Messung einer fertigen Box teilen.
+labels: [measurement]
+body:
+  - type: textarea
+    id: box
+    attributes:
+      label: Box and driver / Box und Treiber
+      description: Enclosure type, driver and the most important dimensions. Attach the exported design (.json as a ZIP) if you have it. / Bauform, Treiber und die wichtigsten Maße. Häng den exportierten Entwurf an (.json als ZIP), falls vorhanden.
+    validations:
+      required: true
+  - type: textarea
+    id: measurement
+    attributes:
+      label: Measurement / Messung
+      description: Attach impedance or SPL as a text file (ZIP) or picture. / Impedanz oder Schalldruck als Textdatei (ZIP) oder Bild anhängen.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: How was it measured? / Wie wurde gemessen?
+      description: Microphone, distance, voltage, outdoors or in a room, smoothing. / Mikrofon, Abstand, Spannung, im Freien oder im Raum, Glättung.
