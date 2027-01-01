@@ -2,7 +2,8 @@
 
 EN = {
     'sprache': 'English', 'ordner': '', 'anleitung': '{repo}/blob/main/docs/en/manual.md', 'automatik': '{repo}/blob/main/docs/en/automation.md',
-    'titel': 'Hornresp alternative for Mac, Windows and Linux, free: Open Horn Designer',
+    'titel': 'Open-Source Hornresp Alternative for Mac, Windows and Linux - Open Horn Designer',
+    'vorschau': 'Open Horn Designer: design bass horns and speaker enclosures before you build them',
     'text': 'Free, open source Hornresp alternative for Mac, Windows and Linux. Find drivers, optimize and simulate bass horns, tapped horns, Paraflex and subwoofers.',
     'nav': (('Manual', '{anleitung}'), ('GitHub', '{repo}')),
     'h1': 'The free Hornresp alternative for Mac, Windows and Linux',
@@ -70,7 +71,8 @@ EN = {
 
 DE = {
     'sprache': 'Deutsch', 'ordner': 'de/', 'anleitung': '{repo}/blob/main/docs/de/anleitung.md', 'automatik': '{repo}/blob/main/docs/de/automatisierung.md',
-    'titel': 'Hornresp-Alternative für Mac, Windows und Linux, kostenlos: Open Horn Designer',
+    'titel': 'Open-Source-Alternative zu Hornresp für Mac, Windows und Linux - Open Horn Designer',
+    'vorschau': 'Open Horn Designer: Basshörner und Lautsprechergehäuse entwerfen, bevor du sie baust',
     'text': 'Kostenlose, quelloffene Hornresp-Alternative für Mac, Windows und Linux. Treiber finden, Basshorn, Tapped Horn, Paraflex und Subwoofer optimieren und simulieren.',
     'nav': (('Anleitung', '{anleitung}'), ('GitHub', '{repo}')),
     'h1': 'Die kostenlose Hornresp-Alternative für Mac, Windows und Linux',

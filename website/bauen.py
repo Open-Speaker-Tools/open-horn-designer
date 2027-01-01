@@ -2,7 +2,7 @@
 
 Ohne Versionsmarke (z. B. v0.1.0) verweist die Seite auf GitHub statt auf einen Download. Braucht nur Python.
 """
-import html, json, re, shutil, sys
+import hashlib, html, json, re, shutil, sys
 from pathlib import Path
 
 from texte import SPRACHEN
@@ -118,6 +118,9 @@ for s, T in SPRACHEN.items():
     kopf = lambda k: f'<h2>{f(T[k][0])}</h2><p>{f(T[k][1])}</p>'
     spiel = f'<button class="spiel" type="button" hidden>{T["spiel"]}</button>'
     da = bool(marke)
+    # Mit Breite und Höhe zeigen soziale Netzwerke das Bild schon beim ersten Teilen, die Kennung lässt sie ein neues Bild neu laden
+    vorschau = (WURZEL / 'docs/images/social-preview.png').read_bytes()
+    breite, hoehe, stand = int.from_bytes(vorschau[16:20]), int.from_bytes(vorschau[20:24]), hashlib.sha256(vorschau).hexdigest()[:8]
     datei = lambda name: f'{REPO}/releases/download/{marke}/{name}'
     stern = f'<a class="knopf leer" href="{REPO}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>{T["stern"]}</a>'
     laden = f'<a class="knopf" href="{datei("open-horn-designer.dmg")}">{T["mac"]}</a><a class="knopf" href="{datei("open-horn-designer-setup.exe")}">{T["windows"]}</a><a class="knopf" href="{datei("open-horn-designer-x86_64.AppImage")}">{T["linux"]}</a>' if da else f'<a class="knopf" href="{REPO}">{T["knopf_fehlt"]}</a>'
@@ -148,7 +151,8 @@ for s, T in SPRACHEN.items():
 {andere}
 <meta property="og:type" content="website"><meta property="og:site_name" content="Open Horn Designer">
 <meta property="og:title" content="{T['titel']}"><meta property="og:description" content="{T['text']}">
-<meta property="og:url" content="{ADRESSE}{T['ordner']}"><meta property="og:image" content="{ADRESSE}vorschau.png">
+<meta property="og:url" content="{ADRESSE}{T['ordner']}"><meta property="og:image" content="{ADRESSE}vorschau.png?v={stand}">
+<meta property="og:image:type" content="image/png"><meta property="og:image:width" content="{breite}"><meta property="og:image:height" content="{hoehe}"><meta property="og:image:alt" content="{T['vorschau']}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#131315">
 <link rel="icon" href="{w}logo.svg" type="image/svg+xml">
