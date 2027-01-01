@@ -13,7 +13,7 @@ import 'modell.dart';
 import 'treibervergleich.dart';
 import 'zustand.dart';
 
-String _bereich(String name, double lo, double hi) => tr('{0} geht von {1} bis {2}.', [name, knapp(lo, 3), fmt(hi, 0)]);
+String _bereich(String name, double lo, double hi) => tr('{0} geht von {1} bis {2}.', [name, knapp(lo, 4), fmt(hi, 0)]);
 String? _pruefBereich(double v, double lo, double hi, String name) => v < lo || v > hi ? _bereich(name, lo, hi) : null;
 
 /// Zeile: Kuerzel, Name, Feld.
@@ -190,7 +190,7 @@ class _Reglerzeile extends StatelessWidget {
   final Regler s;
   final bool erste;
   const _Reglerzeile(this.a, this.d, this.s, {super.key, required this.erste});
-  String _text(double v) => '${s.name} ${knapp(v)} ${s.einheit}';
+  String _text(double v) => '${s.name} ${knapp(v, 2)} ${s.einheit}';
   @override
   Widget build(BuildContext context) {
     final v = s.wert(d);
@@ -200,7 +200,7 @@ class _Reglerzeile extends StatelessWidget {
       child: Column(children: [
         Row(children: [
           Expanded(child: Text(s.name, style: schrift(14, F.t1, mittel))),
-          Zahlenfeld(v, s.einheit, name: s.name, nachkomma: 1, breite: 58.0 + 40 + (s.einheit.length > 2 ? 6 : 0), onWert: (x) => _pruefBereich(x, s.min / 4, s.max * 4, s.name) ?? a.aendere(_text(x), (d) => s.setze(d, x))),
+          Zahlenfeld(v, s.einheit, name: s.name, nachkomma: 2, breite: 58.0 + 40 + (s.einheit.length > 2 ? 6 : 0), onWert: (x) => _pruefBereich(x, .01, 100000, s.name) ?? a.aendere(_text(x), (d) => s.setze(d, x))),
         ]),
         const SizedBox(height: 2),
         Schieber(v, min: s.min, max: s.max, schritt: s.schritt, name: s.name, einheit: s.einheit, onWert: (x) => a.versuche(_text(x), (d) => s.setze(d, x), taste: s.id)),
@@ -355,7 +355,7 @@ class Abschnitte extends StatelessWidget {
     };
   }
 
-  String? _fl(double v) => _pruefBereich(v, 5, 30000, tr('Fläche'));
+  String? _fl(double v) => _pruefBereich(v, .01, 100000, tr('Fläche'));
 
   @override
   Widget build(BuildContext context) {
@@ -374,6 +374,8 @@ class Abschnitte extends StatelessWidget {
     }
     Widget feld(double v, int nk, String name, String? Function(double) onWert, {String einheit = '', bool frei = true, Color? rand, Color? tf, double? leer}) =>
         Zahlenfeld(v, einheit, key: ValueKey('$t$liste$name'), name: name, nachkomma: nk, eng: true, an: frei, rand: rand, textfarbe: tf, leer: leer, onWert: onWert);
+    // Die Felder sind schmal: Grosse Masse zeigen weniger Nachkommastellen, gerechnet wird mit dem ganzen Wert
+    int nkMass(double v) => v.abs() >= 9999.5 ? 0 : v.abs() >= 999.95 ? 1 : 2;
 
     return Karte(
       zwei ? tr('Horn hinten') : switch (t) { 'tl' => tr('Kanal'), 'ch' => tr('Horn vorn'), _ => tr('Horn') },
@@ -385,14 +387,14 @@ class Abschnitte extends StatelessWidget {
             (
               20,
               i == 0
-                  ? feld(zahl(b, an), 1, tr('Anfangsfläche'), (v) => _fl(v) ?? a.aendere(tr('Anfang {0} cm²', [knapp(v)]), (d) => block(d)[an] = glatt(v)))
-                  : feld(anfang[i], 1, tr('Anfangsfläche Abschnitt {0}', [i + 1]), (v) {
-                      final vor = zahl(l[i - 1], 's'), weg = (v - vor).abs() < .05;
-                      return _fl(v) ?? a.aendere(weg ? tr('Abschnitt {0} ohne Flächensprung', [i + 1]) : tr('Flächensprung vor Abschnitt {0}: {1} cm²', [i + 1, knapp(v)]), (d) => weg ? (seg(d, i) as Map).remove('von') : seg(d, i)['von'] = glatt(v));
+                  ? feld(zahl(b, an), nkMass(zahl(b, an)), tr('Anfangsfläche'), (v) => _fl(v) ?? a.aendere(tr('Anfang {0} cm²', [knapp(v, 2)]), (d) => block(d)[an] = glatt(v)))
+                  : feld(anfang[i], nkMass(anfang[i]), tr('Anfangsfläche Abschnitt {0}', [i + 1]), (v) {
+                      final vor = zahl(l[i - 1], 's'), weg = (v - vor).abs() < .005;
+                      return _fl(v) ?? a.aendere(weg ? tr('Abschnitt {0} ohne Flächensprung', [i + 1]) : tr('Flächensprung vor Abschnitt {0}: {1} cm²', [i + 1, knapp(v, 2)]), (d) => weg ? (seg(d, i) as Map).remove('von') : seg(d, i)['von'] = glatt(v));
                     }, leer: zahl(l[i - 1], 's'), rand: s['von'] != null ? F.gelb : F.zart, tf: s['von'] != null ? null : F.t3),
             ),
-            (20, feld(zahl(s, 's'), 1, tr('Endfläche Abschnitt {0}', [i + 1]), (v) => _fl(v) ?? a.aendere(tr('Fläche Abschnitt {0}: {1} cm²', [i + 1, knapp(v)]), (d) => seg(d, i)['s'] = glatt(v)))),
-            (18, feld(zahl(s, 'l'), 1, tr('Länge Abschnitt {0}', [i + 1]), (v) => _pruefBereich(v, .5, 1000, tr('Länge')) ?? a.aendere(tr('Länge Abschnitt {0}: {1} cm', [i + 1, knapp(v)]), (d) => seg(d, i)['l'] = glatt(v)))),
+            (20, feld(zahl(s, 's'), nkMass(zahl(s, 's')), tr('Endfläche Abschnitt {0}', [i + 1]), (v) => _fl(v) ?? a.aendere(tr('Fläche Abschnitt {0}: {1} cm²', [i + 1, knapp(v, 2)]), (d) => seg(d, i)['s'] = glatt(v)))),
+            (18, feld(zahl(s, 'l'), nkMass(zahl(s, 'l')), tr('Länge Abschnitt {0}', [i + 1]), (v) => _pruefBereich(v, .01, 100000, tr('Länge')) ?? a.aendere(tr('Länge Abschnitt {0}: {1} cm', [i + 1, knapp(v, 2)]), (d) => seg(d, i)['l'] = glatt(v)))),
             (
               32,
               Auswahl<Object>(s['form'], [for (final e in formNamen.entries) (e.key, tr(e.value))], (v, n) => a.versuche(tr('Form Abschnitt {0}: {1}', [i + 1, n]), (d) => seg(d, i)['form'] = v), name: tr('Form Abschnitt {0}', [i + 1]), eng: true)
@@ -463,7 +465,7 @@ class Abschnitte extends StatelessWidget {
               if (l.length >= 12) return a.sage(tr('Ein Horn hat höchstens 12 Abschnitte.'));
               a.versuche(tr('Abschnitt hinzugefügt'), (d) {
                 final x = block(d)[liste] as List, e = x.last;
-                x.add(<String, dynamic>{'s': m.min(30000, ((e['s'] as num) * 1.3).round()), 'l': 40, 'form': e['form']});
+                x.add(<String, dynamic>{'s': m.min(100000, ((e['s'] as num) * 1.3).round()), 'l': 40, 'form': e['form']});
               });
             }),
     );

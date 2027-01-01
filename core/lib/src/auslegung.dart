@@ -7,6 +7,7 @@ import 'entwurf.dart';
 import 'text.dart';
 import 'kennzahlen.dart';
 import 'netzbau.dart';
+import 'tabellen.dart';
 
 const auslegbar = {
   'closed': 'Volumen fuer Qtc 0,71 (nach Small)',
@@ -96,6 +97,48 @@ Json paraflexStart(int art, double sd) {
     'a0': f(s1), 'art': art, 's6': f(s6), 'l5': l5, 's8': f(s8), 'l6': l6, 's9': f(s9), 'l7': l7, //
     'segs': [for (final (s, l) in segs) <String, dynamic>{'s': f(s), 'l': l, 'form': 'par'}],
   };
+}
+
+/// Startmasse, mit denen die erste Kurve schon brauchbar aussieht. Gesucht an sieben Treibern von 8 bis 21 Zoll:
+/// moeglichst glatt ueber gut eine Oktave ab der Abstimmung eines Bassreflex mit demselben Treiber.
+/// Volumen als Vielfaches von Vas Qts², dann die Abstimmungen der Kanaele als Vielfaches davon.
+const _startKammern = <String, (List<double>, List<double>)>{
+  'bp6s': ([4.122, 3.202], [1.567, 1.036]),
+  'bp6p': ([2.017, 12.51], [1.927, .82]),
+  'bp8s': ([1.867, 2.666, 4.376], [2.889, .965, 1.708]),
+  'bp8p': ([4.306, 2.151, 6.713], [.852, 2.416, 1.634]),
+  'bpa': ([3.487, 5.644], [1.658, .671, .941]),
+  'bpb': ([2.045, 5.857, 7.454], [1.831, 1.341]),
+  'bpc': ([7.259, 2.137, 7.55], [1.011, 1.94, 1.53]),
+  'dbr': ([3.313, 3.726], [2.534, 1.174]),
+  'abc': ([8.86, 1.998], [.905, 1.146, 1.483]),
+};
+
+/// Masse fuer einen neuen Entwurf mit diesem Treiber. null: Die Standardwerte der Bauform passen schon.
+Json? startGehaeuse(Json d) {
+  final typ = d['type'] as String, c = zahl(d['env'], 'c');
+  final D = ersatztreiber(d['drv']), T = thieleSmall(d['drv'], c: c, rho: zahl(d['env'], 'rho')), n = zahl(D, 'n'), S = zahl(D, 'sd') * n;
+  double r(num x, [int stellen = 0]) => double.parse(x.toStringAsFixed(stellen));
+  if (typ == 'ch') {
+    Json teil(double s, double l) => {'s': r(s * S), 'l': l, 'form': 'con'};
+    return {'a0': r(.79 * S), 'vrc': m.max(.5, r(.143 * S, 1)), 'a5': r(.56 * S), 'segs': [teil(.795, 70), teil(3.58, 51)], 'segs2': [teil(1.41, 77)]};
+  }
+  final p = _startKammern[typ];
+  if (p == null) return null;
+  final q = T.qts.clamp(.2, .6), v0 = T.vas * n * q * q, f0 = T.fs * m.pow(.39 / q, .9), ports = familie[typ]!.$2, b = <String, dynamic>{};
+  for (final (i, k) in kammern(typ).indexed) b['v$k'] = r((p.$1[i] * v0).clamp(.5, 3000), 1);
+  for (final (i, k) in (ports.keys.toList()..sort()).indexed) {
+    final (von, _, ek) = ports[k]!;
+    final w = 2 * m.pi * p.$2[i] * f0;
+    // Helmholtz-Abstimmung: erst die Flaeche waehlen, zu lange oder zu kurze Kanaele bekommen eine andere
+    var a = (k == 2 ? .2 : .3) * S / 1e4;
+    double l() => (a / (b['v$von'] / 1000) * m.pow(c / w, 2) - (ek > 0 ? ek : 1.46) * m.sqrt(a / m.pi)) * 100;
+    while (l() > 60 && a > .1 * S / 1e4) a *= .93;
+    while (l() < 3 && a < .47 * S / 1e4) a *= 1.07;
+    b['a$k'] = m.max(1.0, r(a * 1e4));
+    b['l$k'] = r(l().clamp(1, 300), 1);
+  }
+  return b;
 }
 
 final _laenge = RegExp(r'^(l\d|lrc|lp|pl|pb|ph|tal|d|ls|ll|le)$'), _flaeche = RegExp(r'^(a\d|ap|pa|atc|s\d|ss|sl|sm|sp)$'), _volumen = RegExp(r'^(v\d|vb|vr|vf|vrc|vtc|vc)$');

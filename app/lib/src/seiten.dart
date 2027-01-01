@@ -629,7 +629,7 @@ class _Formenleiste extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: s ? 4 : 8),
             decoration: BoxDecoration(color: an ? Color.alphaBlend(F.ton, F.karte) : ueber ? F.feld : F.karte, border: Border.all(color: an ? F.blau : ueber ? F.kante : F.linie, width: an ? 2 : 1), borderRadius: rund(7)),
             child: Stack(alignment: Alignment.center, children: [
-              Column(mainAxisAlignment: MainAxisAlignment.center, children: [bild, const SizedBox(height: 4), Text(text, maxLines: 1, overflow: TextOverflow.ellipsis, style: schrift(s ? 12 : 12.5, an || ueber ? F.t1 : F.t2, mittel, 1.2))]),
+              Column(mainAxisAlignment: MainAxisAlignment.center, children: [bild, const SizedBox(height: 4), Text(text, maxLines: pfeil ? 2 : 1, textAlign: TextAlign.center, overflow: TextOverflow.ellipsis, style: schrift(pfeil && text.length > 12 ? 11 : s ? 12 : 12.5, an || ueber ? F.t1 : F.t2, mittel, pfeil ? 1.1 : 1.2))]),
               if (pfeil) const Positioned(right: 2, top: 7, child: Zeichen('down', groesse: 14, farbe: F.t2)),
             ]),
           ),

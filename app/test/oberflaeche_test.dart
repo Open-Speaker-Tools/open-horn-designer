@@ -137,7 +137,7 @@ void main() {
     expect(a.verlauf.liste.last.text, 'Mündung 5000 cm²');
     await tippe(t, 'Mündung', 'abc');
     expect(a.meldung.value!.text, 'Bitte eine Zahl eingeben.');
-    await tippe(t, 'Mündung', '1');
+    await tippe(t, 'Mündung', '0');
     expect(a.meldung.value!.text, startsWith('Mündung geht von'));
     expect(find.descendant(of: feld('Mündung'), matching: find.text('5000')), findsOneWidget);
     await druecke(t, find.text('Rückgängig').first);

@@ -79,10 +79,14 @@ Json auffuellen(Json d) {
   return d;
 }
 
-/// Die festen Vorgaben der Paraflex sind nur Platzhalter. Solange niemand die Masse angefasst hat, gelten ausgelegte Startmasse,
+/// Die festen Vorgaben der Paraflex und der Bauformen in [startGehaeuse] sind nur Platzhalter. Solange niemand die Masse angefasst hat, gelten ausgelegte Startmasse,
 /// passend zum Treiber und zur Art. [vorher]: Art vor einem Wechsel.
 void startmasse(Json d, {int? vorher}) {
-  if (d['type'] != 'ph') return;
+  final typ = d['type'] as String;
+  if (typ != 'ph') {
+    if (jsonEncode(block(d)) == jsonEncode(auffuellen({'drv': kopie(d['drv'])})[typ])) block(d).addAll(startGehaeuse(d) ?? const {});
+    return;
+  }
   final b = block(d), art = zahl(b, 'art').toInt(), sd = zahl(d['drv'], 'sd') * zahl(d['drv'], 'n', 1);
   bool gleich(Json v) => v.entries.every((e) => switch (e.value) {
         final List l => l.length == (b[e.key] as List).length && l.indexed.every((x) => x.$2['s'] == b[e.key][x.$1]['s'] && x.$2['l'] == b[e.key][x.$1]['l'] && x.$2['form'] == b[e.key][x.$1]['form']),
@@ -94,9 +98,9 @@ void startmasse(Json d, {int? vorher}) {
 
 Json neuerEntwurf(String name, String typ, Json drv, {Json? masse, Json? luft}) {
   final d = auffuellen({'name': name, 'type': typ, 'drv': kopie(drv), 'src': herkunftDatenblatt()});
+  if (luft != null) (d['env'] as Json).addAll(luft);
   startmasse(d);
   if (masse != null) block(d).addAll(masse);
-  if (luft != null) (d['env'] as Json).addAll(luft);
   return d;
 }
 

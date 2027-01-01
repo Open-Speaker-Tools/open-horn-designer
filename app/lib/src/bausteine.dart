@@ -217,6 +217,32 @@ class Zahlkasten extends StatelessWidget {
   final ValueChanged<String>? onChanged;
   final VoidCallback? onFertig;
   const Zahlkasten(this.regler, this.einheit, {super.key, required this.name, this.fokus, this.breite, this.an = true, this.eng = false, this.rand, this.textfarbe, this.onChanged, this.onFertig});
+
+  /// Im engen Feld der Abschnitte wird eine lange Zahl kleiner geschrieben, damit keine Ziffer verschwindet.
+  Widget _eingabe(FocusNode f, [double? platz]) {
+    final staerke = textfarbe == null ? fett : FontWeight.w400;
+    var groesse = eng ? 13.0 : 14.0, rand = 6.0;
+    if (platz != null) {
+      final t = TextPainter(text: TextSpan(text: regler.text, style: schrift(groesse, F.t1, staerke)), textDirection: TextDirection.ltr)..layout();
+      if (t.width > platz - 15) rand = 3;
+      if (t.width > platz - 9) groesse = (groesse * (platz - 9) / t.width).clamp(8.5, 13);
+      t.dispose();
+    }
+    return TextField(
+      controller: regler,
+      focusNode: f,
+      enabled: an,
+      textAlign: TextAlign.right,
+      maxLines: 1,
+      keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
+      style: schrift(groesse, an ? textfarbe ?? F.t1 : F.aus, staerke, 1.3 * (eng ? 13 : 14) / groesse),
+      cursorHeight: 16,
+      decoration: InputDecoration(isCollapsed: true, border: InputBorder.none, contentPadding: EdgeInsets.fromLTRB(rand, 6, eng ? rand : 8, 6)),
+      onChanged: onChanged,
+      onEditingComplete: onFertig,
+    );
+  }
+
   @override
   Widget build(BuildContext context) => _Rahmen(
         breite: breite,
@@ -226,19 +252,7 @@ class Zahlkasten extends StatelessWidget {
           Expanded(
             child: Semantics(
               label: name,
-              child: TextField(
-                controller: regler,
-                focusNode: f,
-                enabled: an,
-                textAlign: TextAlign.right,
-                maxLines: 1,
-                keyboardType: const TextInputType.numberWithOptions(decimal: true, signed: true),
-                style: schrift(eng ? 13 : 14, an ? textfarbe ?? F.t1 : F.aus, textfarbe == null ? fett : FontWeight.w400, 1.3),
-                cursorHeight: 16,
-                decoration: InputDecoration(isCollapsed: true, border: InputBorder.none, contentPadding: EdgeInsets.fromLTRB(6, 6, eng ? 6 : 8, 6)),
-                onChanged: onChanged,
-                onEditingComplete: onFertig,
-              ),
+              child: eng ? LayoutBuilder(builder: (_, g) => ListenableBuilder(listenable: regler, builder: (_, _) => _eingabe(f, g.maxWidth))) : _eingabe(f),
             ),
           ),
           if (einheit.isNotEmpty)

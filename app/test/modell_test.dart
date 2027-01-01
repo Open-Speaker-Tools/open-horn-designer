@@ -23,9 +23,9 @@ void main() {
 
     for (final f in jsonDecode(File('test/daten/prototyp.json').readAsStringSync()) as List) {
       final t = f['t'] as String, drv = (f['drv'] as Json)..['wiring'] = 'parallel';
-      // Die Paraflex startet inzwischen mit ausgelegten Maßen, der Prototyp hatte die Platzhalter
-      final ph = typen['ph']!, alt = {for (final x in ph.felder.entries) x.key: x.value.standard, 'segs': standardSegs(ph.segs!)};
-      final d = neuerEntwurf('t', t, drv, masse: t == 'ph' ? alt : null), r = rein(d), e = kennwerte(r);
+      // Viele Bauformen starten inzwischen mit ausgelegten Maßen, der Prototyp hatte die Standardwerte
+      final x = typen[t]!, alt = {for (final y in x.felder.entries) y.key: y.value.standard, if (x.segs != null) 'segs': standardSegs(x.segs!), if (x.segs2 != null) 'segs2': standardSegs(x.segs2!)};
+      final d = neuerEntwurf('t', t, drv, masse: alt), r = rein(d), e = kennwerte(r);
       nah(e.z.f3, f['f3'], '$t f3');
       nah(e.z.bezug, f['ref'], '$t Pegel');
       nah(e.z.welligkeit, f['ripple'], '$t Welligkeit');

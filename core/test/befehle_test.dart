@@ -144,7 +144,7 @@ void main() {
   test('Ausgabe ist ganz englisch, auch aus mehreren Kernen', () async {
     setzeAusgabesprache('en');
     final d = neu('v', 'br', drv), umlaut = RegExp('[äöüÄÖÜß]');
-    final r = await ausfuehren('variants', {'design': d, 'grid': {'br.vb': [for (var i = 1; i <= 150; i++) i], 'br.fb': [30, 90]}, 'save': false});
+    final r = await ausfuehren('variants', {'design': d, 'grid': {'br.vb': [for (var i = 0; i < 150; i++) i], 'br.fb': [30, 90]}, 'save': false});
     expect(r['not_buildable_example'], contains('outside'));
     for (final t in typen.keys) expect(jsonEncode(await ausfuehren('types', {'type': t})), isNot(contains(umlaut)), reason: t);
     for (final b in ['commands', 'design_format']) expect(jsonEncode(await ausfuehren(b, {})), isNot(contains(umlaut)), reason: b);
