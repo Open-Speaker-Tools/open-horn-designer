@@ -192,3 +192,40 @@ footer p { max-width: 75ch; margin: 0; }
   .gespraech th:nth-child(2):nth-last-child(3), .gespraech td:nth-child(2):nth-last-child(3) { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Ausblick: was geplant ist, als Zeichnung (ausblick.html), nicht aus der App */
+.ausblick { position: relative; margin: 2.6rem 0 0; border: 1px solid var(--linie); border-radius: 12px; background: var(--tief); }
+.ausblick > b { position: absolute; top: 0; left: 1.4rem; transform: translateY(-50%); padding: .2rem .8rem; border-radius: 8px; background: #263a57; font-size: 1rem; }
+.ausblick ol { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; }
+.ausblick li { padding: 1.8rem 1.4rem 1.2rem; color: var(--t1); }
+.ausblick li + li { border-left: 1px solid var(--linie); }
+.ausblick li span { display: block; margin-top: .8rem; }
+.ausblick svg { display: block; width: 100%; height: auto; fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.ausblick .strich { stroke: var(--blau); stroke-width: 3; }
+.ausblick .raster { fill: #4a4a52; }
+.ausblick .knoten { fill: var(--tief); stroke: var(--link); stroke-width: 1.5; }
+.ausblick .stift { fill: var(--t1); stroke: var(--tief); stroke-width: 1.5; }
+.ausblick .t { fill: var(--blau); }
+.ausblick .netz { stroke: var(--linie); }
+.ausblick .flaeche { fill: #5a93e01f; }
+.ausblick .brett { fill: #b6b6bd24; stroke: var(--t2); stroke-width: 1.2; }
+.ausblick .mass { stroke: var(--link); stroke-width: 1; }
+.ausblick .haut { fill: color-mix(in srgb, var(--blau) var(--h), var(--tief)); stroke: color-mix(in srgb, var(--blau) var(--h), var(--tief)); }
+.ausblick .seite { fill: #24344c; stroke: var(--link); stroke-width: 1.2; }
+.ausblick .innen { stroke: var(--link); stroke-width: 1.2; stroke-dasharray: 4 4; opacity: .7; }
+.ausblick .front { fill: #34527f; stroke: var(--link); stroke-width: 1.2; }
+.ausblick .mund { fill: #0b0b0d; stroke: var(--link); stroke-width: 1.2; }
+.ausblick .korb { fill: #1c1c1f; stroke: var(--t2); }
+.ausblick .membran { fill: #3a3a40; }
+@media (max-width: 900px) {
+  .ausblick ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ausblick li { padding: 1.5rem 1rem 1rem; }
+  .ausblick li:nth-child(3) { border-left: 0; }
+  .ausblick li:nth-child(n+3) { border-top: 1px solid var(--linie); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ausblick .zug { stroke-dasharray: 1; animation: zeichnen linear both; animation-timeline: view(); animation-range: entry 20% entry 110%; }
+  }
+}
+@keyframes zeichnen { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

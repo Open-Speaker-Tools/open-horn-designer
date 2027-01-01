@@ -125,6 +125,9 @@ for s, T in SPRACHEN.items():
     datei = lambda name: f'{REPO}/releases/download/{marke}/{name}'
     stern = f'<a class="knopf leer" href="{REPO}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1L3.2 9.6l6.1-.8z"/></svg>{T["stern"]}</a>'
     laden = f'<a class="knopf" href="{datei("open-horn-designer.dmg")}">{T["mac"]}</a><a class="knopf" href="{datei("open-horn-designer-setup.exe")}">{T["windows"]}</a><a class="knopf" href="{datei("open-horn-designer-x86_64.AppImage")}">{T["linux"]}</a>' if da else f'<a class="knopf" href="{REPO}">{T["knopf_fehlt"]}</a>'
+    geplant, *schritte_neu = T['mitmachen'][4]
+    bilder = (HIER / 'ausblick.html').read_text().splitlines()
+    ausblick = f'<figure class="ausblick"><b>{geplant}</b><ol>{"".join(f"<li>{b}<span>{t}</span></li>" for b, t in zip(bilder, schritte_neu))}</ol></figure>'
     karten = lambda k, klein='': f(karussell(T[k], s, w, T, spiel, klein))
     schritte = ''.join(f'<li><b>{a}</b><p>{f(b)}</p></li>' for a, b in T['einrichten'][1])
     # Warnungen beim ersten Start, erst mit einem Download sinnvoll
@@ -170,7 +173,7 @@ for s, T in SPRACHEN.items():
 </div>
 <main>
 <div class="breit gross">{bild('entwurf', s, w, 2720, 1760, T['bild_entwurf'], True)}<div class="text quer">{kopf('entwurf')}</div>{karten('entwerfen')}</div>
-<section class="breit" id="discord"><div class="text">{kopf('mitmachen')}<p>{T['mitmachen'][3]}</p><div class="tun"><a class="knopf" href="{DISCORD}">{T['mitmachen'][2]}</a></div></div></section>
+<section class="breit" id="discord"><div class="text">{kopf('mitmachen')}<p>{T['mitmachen'][3]}</p><div class="tun"><a class="knopf" href="{DISCORD}">{T['mitmachen'][2]}</a></div></div>{ausblick}</section>
 <section class="breit"><div class="text">{kopf('formen')}</div>{bauformen(s)}</section>
 <section class="breit"><div class="text">{kopf('treiber')}</div>{karten('auswaehlen')}</section>
 <section class="breit"><div class="text">{kopf('suche')}</div>{karten('suchen', T['spiel_klein'])}</section>
