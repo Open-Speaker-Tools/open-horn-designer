@@ -317,9 +317,7 @@ Die Zeit hängt von deinem Rechner ab und davon, wie viele Maße du veränderst.
 
 Open Horn Designer ist noch in Arbeit. Schreib uns, was nicht stimmt, was fehlt und was dir gefällt: Davon hängt ab, was als Nächstes kommt.
 
-Open Horn Designer ist das erste Werkzeug eines quelloffenen Projekts für den Lautsprecherbau, das von der Community getragen wird. **[Komm auf Discord](https://discord.gg/HHF4FhNdEd)**: Dort entwickeln wir es gemeinsam weiter und planen die nächsten. Stell Fragen und zeig, was du gerade baust. Fehler kannst du weiter auch auf GitHub melden.
-
-**Geplant, noch nicht in der App:** Stell dir vor, du zeichnest jeden Lautsprecher, der dir einfällt, siehst sofort seine Kurve und bekommst 2D- und 3D-Pläne zum Bauen. Genau da wollen wir hin. Bring deine Ideen mit, auch die großen und verrückten.
+Open Horn Designer ist das erste Werkzeug eines quelloffenen Projekts für den Lautsprecherbau, das von der Community getragen wird. **[Komm auf Discord](https://discord.gg/HHF4FhNdEd)**: Dort entwickeln wir es gemeinsam weiter und planen die nächsten. Stell Fragen, zeig, was du gerade baust, und bring deine Ideen mit, auch die großen und verrückten. Fehler kannst du weiter auch auf GitHub melden.
 
 In der App klickst du unten links auf „Feedback“, schreibst deine Nachricht und wählst GitHub oder E-Mail. Die App-Version und dein System stehen schon drin, und abgeschickt wird erst, wenn du selbst auf Senden klickst.
 

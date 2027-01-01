@@ -170,7 +170,7 @@ for s, T in SPRACHEN.items():
 </div>
 <main>
 <div class="breit gross">{bild('entwurf', s, w, 2720, 1760, T['bild_entwurf'], True)}<div class="text quer">{kopf('entwurf')}</div>{karten('entwerfen')}</div>
-<section class="breit" id="discord"><div class="text">{kopf('mitmachen')}<p>{T['mitmachen'][3]}</p><div class="tun"><a class="knopf" href="{DISCORD}">{T['mitmachen'][2]}</a></div></div></section>
+<section class="breit" id="discord"><div class="text">{kopf('mitmachen')}<div class="tun"><a class="knopf" href="{DISCORD}">{T['mitmachen'][2]}</a></div></div></section>
 <section class="breit"><div class="text">{kopf('formen')}</div>{bauformen(s)}</section>
 <section class="breit"><div class="text">{kopf('treiber')}</div>{karten('auswaehlen')}</section>
 <section class="breit"><div class="text">{kopf('suche')}</div>{karten('suchen', T['spiel_klein'])}</section>

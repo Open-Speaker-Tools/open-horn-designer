@@ -317,9 +317,7 @@ The time depends on your computer and on the number of dimensions you vary.
 
 Open Horn Designer is still a work in progress. Tell us what is wrong, what is missing and what you like: it decides what comes next.
 
-Open Horn Designer is the first tool of a community-driven, open-source project for speaker building. **[Join the Discord](https://discord.gg/HHF4FhNdEd)** to develop it further together and plan the next ones: ask questions and show what you are building. You can still report bugs on GitHub.
-
-**Planned, not in the app yet:** imagine drawing any speaker you can think of, seeing its response right away and getting 2D and 3D plans to build it. That is where we want to go. Bring your ideas, even the big and crazy ones.
+Open Horn Designer is the first tool of a community-driven, open-source project for speaker building. **[Join the Discord](https://discord.gg/HHF4FhNdEd)** to develop it further together and plan the next ones. Ask questions, show what you are building and bring your ideas, even the big and crazy ones. You can still report bugs on GitHub.
 
 In the app, click “Feedback” at the bottom left, write your message and choose GitHub or email. The app version and your system are already filled in, and nothing is sent until you press send yourself.
 
