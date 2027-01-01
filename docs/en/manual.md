@@ -27,10 +27,23 @@ If “Smart App Control” is switched on in Windows 11, Windows may block the a
 
 1. Download and open `open-horn-designer.dmg`.
 2. Drag “Open Horn Designer” onto the “Applications” folder next to it.
-3. Open the app. macOS blocks it, the message looks a little different depending on the version. Close the window, but do not choose “Move to Trash”.
-   <img src="../images/warning-mac.png" width="220" alt="Mac message: “Open Horn Designer” can’t be opened because Apple cannot check it">
-4. Open System Settings, choose “Privacy & Security”, scroll down and click “Open Anyway”.
-5. Confirm once more. After that the app starts normally. The warning can come back after an update, on Windows too.
+3. Open the app. macOS blocks it. What to do next depends on the version. You can find your version in the Apple menu under “About This Mac”.
+
+**macOS 15 or later**
+
+1. The message says the app was not opened. Click “Done”, not “Move to Trash”.
+2. Open System Settings, choose “Privacy & Security” and scroll down.
+3. Click “Open Anyway” and confirm.
+
+**macOS 12 to 14**
+
+<img src="../images/warning-mac.png" width="220" alt="Mac message: “Open Horn Designer” can’t be opened because Apple cannot check it"> <img src="../images/warning-mac-2.png" width="220" alt="The same message after the right-click, now with the button Open">
+
+1. The first message appears (first picture). Click “OK”. The message closes, the app does not open yet.
+2. Open the “Applications” folder in Finder, right-click Open Horn Designer and choose “Open”.
+3. The message appears again, now with the button “Open” (second picture). Click it.
+
+After that the app starts normally. The warning can come back after an update, on Windows too.
 
 ### Linux (64 bit, x86)
 

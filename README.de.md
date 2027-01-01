@@ -56,11 +56,21 @@ Mac und Windows warnen vor Programmen, deren Entwickler sie nicht kennen. Die An
 <details>
 <summary><b>Mac: So öffnest du die App</b></summary>
 
-<img src="docs/images/warning-mac.png" width="220" alt="Meldung auf dem Mac: „Open Horn Designer“ kann nicht geöffnet werden, weil Apple es nicht prüfen kann">
+Welche Version du hast, steht im Apple-Menü unter „Über diesen Mac“.
 
-1. Auf „OK“ oder „Fertig“ klicken, nicht auf „In den Papierkorb legen“. Je nach macOS-Version sieht die Meldung etwas anders aus.
+**macOS 15 oder neuer**
+
+1. Die Meldung sagt, dass die App nicht geöffnet wurde. Auf „Fertig“ klicken, nicht auf „In den Papierkorb legen“.
 2. Systemeinstellungen öffnen, „Datenschutz & Sicherheit“ wählen und nach unten scrollen.
 3. Auf „Dennoch öffnen“ klicken und bestätigen.
+
+**macOS 12 bis 14**
+
+<img src="docs/images/warning-mac.png" width="220" alt="Meldung auf dem Mac: „Open Horn Designer“ kann nicht geöffnet werden, weil Apple es nicht prüfen kann"> <img src="docs/images/warning-mac-2.png" width="220" alt="Dieselbe Meldung nach dem Rechtsklick, jetzt mit dem Knopf Open">
+
+1. Die erste Meldung erscheint (erstes Bild). Auf „OK“ klicken. Die Meldung schließt sich, die App geht noch nicht auf.
+2. Im Finder den Ordner „Programme“ öffnen, mit der rechten Maustaste auf Open Horn Designer klicken und „Öffnen“ wählen.
+3. Die Meldung kommt noch einmal, jetzt mit dem Knopf „Öffnen“ (zweites Bild, englisch „Open“). Darauf klicken.
 
 </details>
 

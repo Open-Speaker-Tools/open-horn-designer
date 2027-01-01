@@ -56,11 +56,21 @@ Mac and Windows warn about programs whose developer they do not know. Registerin
 <details>
 <summary><b>Mac: how to open the app</b></summary>
 
-<img src="docs/images/warning-mac.png" width="220" alt="Mac message: “Open Horn Designer” can’t be opened because Apple cannot check it">
+You can find your version in the Apple menu under “About This Mac”.
 
-1. Click “OK” or “Done”, not “Move to Trash”. The message looks a little different depending on your macOS version.
+**macOS 15 or later**
+
+1. The message says the app was not opened. Click “Done”, not “Move to Trash”.
 2. Open System Settings, choose “Privacy & Security” and scroll down.
 3. Click “Open Anyway” and confirm.
+
+**macOS 12 to 14**
+
+<img src="docs/images/warning-mac.png" width="220" alt="Mac message: “Open Horn Designer” can’t be opened because Apple cannot check it"> <img src="docs/images/warning-mac-2.png" width="220" alt="The same message after the right-click, now with the button Open">
+
+1. The first message appears (first picture). Click “OK”. The message closes, the app does not open yet.
+2. Open the “Applications” folder in Finder, right-click Open Horn Designer and choose “Open”.
+3. The message appears again, now with the button “Open” (second picture). Click it.
 
 </details>
 

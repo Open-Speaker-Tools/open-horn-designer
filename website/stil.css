@@ -150,9 +150,13 @@ td:not(:first-child) { white-space: nowrap; }
 .laden .tun { margin-top: 1.4rem; }
 /* Erster Start: die Meldungen von Mac und Windows, darunter die Schritte */
 .start { padding-top: 0; padding-bottom: clamp(4.5rem, 10vw, 8rem); }
-.wege { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 2.4rem; }
+.wege { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem clamp(2rem, 5vw, 4.5rem); margin-top: 2.4rem; }
+.wege h4 { margin: 1.6rem 0 .6rem; font-size: 1rem; }
+.wege h3 + p { margin: .4rem 0 0; color: #c6c6cc; }
 .meldungen { display: flex; gap: 1.2rem; margin: 1rem 0 1.4rem; }
 .meldungen img { display: block; flex: 0 1 auto; min-width: 0; width: auto; max-width: 100%; height: 300px; object-fit: contain; }
+.meldungen.mac { flex-direction: row; align-items: flex-start; }
+.meldungen.mac img { width: 250px; flex: 0 1 250px; height: auto; max-height: none; align-self: flex-start; }
 .wege ol { margin: 0; padding-left: 1.4rem; color: #c6c6cc; }
 .wege li { margin-bottom: .5rem; padding-left: .3rem; }
 .wege li::marker { color: var(--link); font-weight: 600; }
@@ -178,8 +182,8 @@ footer p { max-width: 75ch; margin: 0; }
   .formen li { font-size: .85rem; hyphens: auto; }
   .formen svg { width: 66px; height: 42px; margin-left: -6px; }
   .bahn { margin-inline: -1.25rem; padding-inline: 1.25rem; scroll-padding-inline: 1.25rem; }
-  .meldungen { flex-direction: column; }
-  .meldungen img { height: auto; max-height: 300px; align-self: flex-start; }
+  .meldungen:not(.mac) { flex-direction: column; }
+  .meldungen:not(.mac) img { height: auto; max-height: 300px; align-self: flex-start; }
   .terminal { padding: 1.1rem; font-size: .8rem; }
   .film .weit { display: none; }
   .film .klein { display: block; }

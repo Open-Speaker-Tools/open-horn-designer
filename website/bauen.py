@@ -131,8 +131,13 @@ for s, T in SPRACHEN.items():
     # Warnungen beim ersten Start, erst mit einem Download sinnvoll
     anker, titel, warum, mac, windows, alt = T['start']
     meldung = lambda n, b, h, a: f'<img src="{w}warnung/{n}.png" width="{b}" height="{h}" loading="lazy" alt="{html.escape(a)}">'
-    weg = lambda k, bilder: f'<div><h3>{k[0]}</h3><div class="meldungen">{bilder}</div><ol>{"".join(f"<li>{x}</li>" for x in k[1])}</ol></div>'
-    start = f'<section class="breit start" id="{anker}"><div class="text"><h2>{titel}</h2><p>{warum}</p></div><div class="wege">{weg(mac, meldung("warning-mac", 516, 608, alt[0]))}{weg(windows, meldung("warning-windows-1", 532, 498, alt[1]) + meldung("warning-windows-2", 532, 498, alt[2]))}</div></section>\n' if da else ''
+    liste = lambda k: f'<ol>{"".join(f"<li>{x}</li>" for x in k)}</ol>'
+    bilder = lambda *b: f'<div class="meldungen">{"".join(b)}</div>'
+    # Ab macOS 15 hilft der Rechtsklick nicht mehr, darum zwei Wege
+    auf_mac = (f'<div><h3>{mac[0]}</h3><p>{mac[1]}</p><h4>{mac[2][0]}</h4>{liste(mac[2][1])}<h4>{mac[3][0]}</h4>'
+               f'<div class="meldungen mac">{meldung("warning-mac", 516, 608, alt[0])}{meldung("warning-mac-2", 516, 764, alt[1])}</div>{liste(mac[3][1])}</div>')
+    auf_windows = f'<div><h3>{windows[0]}</h3>{bilder(meldung("warning-windows-1", 532, 498, alt[2]), meldung("warning-windows-2", 532, 498, alt[3]))}{liste(windows[1])}</div>'
+    start = f'<section class="breit start" id="{anker}"><div class="text"><h2>{titel}</h2><p>{warum}</p></div><div class="wege">{auf_mac}{auf_windows}</div></section>\n' if da else ''
     app = {
         '@context': 'https://schema.org', '@type': 'SoftwareApplication', 'name': 'Open Horn Designer', 'url': ADRESSE + T['ordner'], 'description': T['text'],
         'applicationCategory': 'DesignApplication', 'operatingSystem': 'macOS, Windows, Linux', 'inLanguage': list(SPRACHEN), 'isAccessibleForFree': True,
