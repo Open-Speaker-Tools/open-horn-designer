@@ -22,7 +22,7 @@ Bass horns, tapped horns, Paraflex and subwoofers. A free Hornresp alternative f
 [![Download for Windows](https://img.shields.io/badge/Download%20for%20Windows-.exe-5A93E0?style=for-the-badge)](https://github.com/Open-Speaker-Tools/open-horn-designer/releases/latest/download/open-horn-designer-setup.exe)
 [![Download for Linux](https://img.shields.io/badge/Download%20for%20Linux-.AppImage-5A93E0?style=for-the-badge)](https://github.com/Open-Speaker-Tools/open-horn-designer/releases/latest/download/open-horn-designer-x86_64.AppImage)
 
-[Download](#download) · [Search](#find-the-right-box) · [Ask an AI](#ask-an-ai) · [Features](#what-else-it-does) · [Feedback](#feedback) · [Manual](docs/en/manual.md) · [Command line and AI](docs/en/automation.md) · [Contributing](CONTRIBUTING.md)
+[Download](#download) · [Search](#find-the-right-box) · [Ask an AI](#ask-an-ai) · [Features](#what-else-it-does) · [Feedback](#feedback) · [Manual](docs/en/manual.md) · [Command line and AI](docs/en/automation.md) · [Discord](https://discord.gg/HHF4FhNdEd) · [Contributing](CONTRIBUTING.md)
 
 </div>
 
@@ -313,6 +313,8 @@ The time depends on your computer and on the number of dimensions you vary.
 ## Feedback
 
 Open Horn Designer is still a work in progress. Tell us what is wrong, what is missing and what you like: it decides what comes next.
+
+**[Join us on Discord](https://discord.gg/HHF4FhNdEd)** to develop Open Horn Designer further together and build the speaker design tools we have always wanted. Ask questions, suggest features and show what you are building. You can still report bugs on GitHub.
 
 In the app, click “Feedback” at the bottom left, write your message and choose GitHub or email. The app version and your system are already filled in, and nothing is sent until you press send yourself.
 

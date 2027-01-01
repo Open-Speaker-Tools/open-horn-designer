@@ -55,7 +55,8 @@ EN = {
     'gleich': ('Calculations validated against Hornresp', '<p>We calculated the same boxes in both programs and compared the results. This is how far the SPL differs at most:</p>', ('Enclosure', 'Largest difference'),
         (('Paraflex PH1 to PH4', '0.001 dB'), ('Horns, sealed, bass reflex, passive radiator', '0.05 dB'), ('Most bandpasses, horns with damping', '0.1 dB'), ('6th order series and 8th order parallel bandpass', '0.35 dB')),
         '<p class="klein">Like Hornresp, the app simulates in 1D. None of the boxes has been measured yet, so measure yours before you run it at full power. What has not been compared with Hornresp is listed <a href="{repo}#how-accurate-is-it">in the README</a>.</p>'),
-    'feedback': ('Work in progress. Your feedback is very welcome.', 'Open Horn Designer is still young. Tell us what is wrong, what is missing and what you like: it decides what comes next.', 'In the app, click “Feedback” at the bottom left, write your message and choose GitHub or email. Nothing is sent until you press send yourself.', 'Feedback on GitHub', 'By email'),
+    'feedback': ('Work in progress. Your feedback is very welcome.', 'Open Horn Designer is still young. Tell us what is wrong, what is missing and what you like: it decides what comes next.', 'In the app, click “Feedback” at the bottom left, write your message and choose GitHub or email. Nothing is sent until you press send yourself.', 'Feedback on GitHub', 'By email',
+                 'On our Discord we develop Open Horn Designer further together and build the speaker design tools we have always wanted. Ask questions, suggest features and show what you are building.', 'Join us on Discord'),
     'laden': 'Get the app',
     'mac': 'Download for Mac', 'windows': 'Download for Windows', 'linux': 'Download for Linux', 'stern': 'Star on GitHub',
     'laden_da': '<p>Version {version}, free and without registration. For Mac from macOS 12 (Intel and Apple chips, .dmg), Windows with 64 bit (.exe) and Linux on 64-bit PCs (.AppImage, mark it as executable before you open it). Mac and Windows show a <a href="#first-start">warning at the first start</a>. Later, the app tells you when a new version is available.</p>',
@@ -65,7 +66,7 @@ EN = {
         ('Mac message: “Open Horn Designer” can’t be opened because Apple cannot check it', 'Windows message: Windows protected your PC, with the link More info', 'The same message after the click, with the button Run anyway')),
     'stern_text': 'Do you like the project? A star on GitHub helps others find it. You need a free GitHub account for that.',
     'laden_fehlt': '<p>For Windows (64 bit), Mac (macOS 12 or later, Intel and Apple chips) and Linux (64-bit PC). The source code is on GitHub, together with a guide for <a href="{repo}/blob/main/app/README.md">building the app yourself</a>. Finished versions appear under <a href="{repo}/releases">Releases</a>.</p>',
-    'fuss_links': (('Source code', '{repo}'), ('Manual', '{anleitung}'), ('Report a problem', '{repo}/issues'), ('License: GPL-3.0', '{repo}/blob/main/LICENSE')),
+    'fuss_links': (('Source code', '{repo}'), ('Manual', '{anleitung}'), ('Discord', '{discord}'), ('Report a problem', '{repo}/issues'), ('License: GPL-3.0', '{repo}/blob/main/LICENSE')),
     'fuss': 'Open Horn Designer is an independent project and not affiliated with Hornresp, David McBean or the driver manufacturers mentioned. The name and the designs of Paraflex come from Matthew Morgan J. and the <a href="https://github.com/High-Order-Quarterwave-Society">High Order Quarterwave Society</a>.',
 }
 
@@ -122,7 +123,8 @@ DE = {
     'gleich': ('Berechnungen gegen Hornresp validiert', '<p>Wir haben dieselben Boxen in beiden Programmen berechnet und die Ergebnisse verglichen. So weit liegt der Pegel höchstens auseinander:</p>', ('Bauform', 'Größte Abweichung'),
         (('Paraflex PH1 bis PH4', '0,001 dB'), ('Hörner, geschlossen, Bassreflex, Passivmembran', '0,05 dB'), ('Die meisten Bandpässe, Hörner mit Dämmung', '0,1 dB'), ('Bandpass 6. Ordnung in Reihe und 8. Ordnung parallel', '0,35 dB')),
         '<p class="klein">Wie Hornresp simuliert die App in 1D. Gemessen ist noch keine der Boxen, also miss deine, bevor du sie voll aussteuerst. Was noch nicht mit Hornresp verglichen ist, steht <a href="{repo}/blob/main/README.de.md#wie-genau-ist-das">in der README</a>.</p>'),
-    'feedback': ('Noch in Arbeit. Dein Feedback ist sehr willkommen.', 'Open Horn Designer ist noch jung. Schreib uns, was nicht stimmt, was fehlt und was dir gefällt: Davon hängt ab, was als Nächstes kommt.', 'In der App klickst du unten links auf „Feedback“, schreibst deine Nachricht und wählst GitHub oder E-Mail. Abgeschickt wird erst, wenn du selbst auf Senden klickst.', 'Feedback auf GitHub', 'Per E-Mail'),
+    'feedback': ('Noch in Arbeit. Dein Feedback ist sehr willkommen.', 'Open Horn Designer ist noch jung. Schreib uns, was nicht stimmt, was fehlt und was dir gefällt: Davon hängt ab, was als Nächstes kommt.', 'In der App klickst du unten links auf „Feedback“, schreibst deine Nachricht und wählst GitHub oder E-Mail. Abgeschickt wird erst, wenn du selbst auf Senden klickst.', 'Feedback auf GitHub', 'Per E-Mail',
+                 'Auf unserem Discord entwickeln wir Open Horn Designer gemeinsam weiter und bauen die Werkzeuge für Lautsprecher, die wir uns schon immer gewünscht haben. Stell Fragen, schlag Funktionen vor und zeig, was du gerade baust.', 'Komm auf Discord'),
     'laden': 'App laden',
     'mac': 'Für Mac laden', 'windows': 'Für Windows laden', 'linux': 'Für Linux laden', 'stern': 'Stern auf GitHub geben',
     'laden_da': '<p>Version {version}, kostenlos und ohne Anmeldung. Für Mac ab macOS 12 (Intel und Apple-Chips, .dmg), Windows mit 64 Bit (.exe) und Linux auf 64-Bit-PCs (.AppImage, vor dem Öffnen ausführbar machen). Beim <a href="#erster-start">ersten Start</a> zeigen Mac und Windows eine Warnung. Später meldet sich die App, wenn es eine neue Version gibt.</p>',
@@ -132,7 +134,7 @@ DE = {
         ('Meldung auf dem Mac: „Open Horn Designer“ kann nicht geöffnet werden, weil Apple es nicht prüfen kann', 'Meldung von Windows: Der Computer wurde durch Windows geschützt, mit dem Link More info', 'Dieselbe Meldung nach dem Klick, mit dem Knopf Run anyway')),
     'stern_text': 'Gefällt dir das Projekt? Mit einem Stern auf GitHub finden es auch andere leichter. Dafür brauchst du ein kostenloses GitHub-Konto.',
     'laden_fehlt': '<p>Für Windows (64 Bit), Mac (ab macOS 12, Intel und Apple-Chips) und Linux (64-Bit-PC). Der Quellcode liegt auf GitHub, mit einer Anleitung, wie du die App <a href="{repo}/blob/main/app/README.md">selbst baust</a>. Fertige Versionen erscheinen unter <a href="{repo}/releases">Releases</a>.</p>',
-    'fuss_links': (('Quellcode', '{repo}'), ('Anleitung', '{anleitung}'), ('Fehler melden', '{repo}/issues'), ('Lizenz: GPL-3.0', '{repo}/blob/main/LICENSE')),
+    'fuss_links': (('Quellcode', '{repo}'), ('Anleitung', '{anleitung}'), ('Discord', '{discord}'), ('Fehler melden', '{repo}/issues'), ('Lizenz: GPL-3.0', '{repo}/blob/main/LICENSE')),
     'fuss': 'Open Horn Designer ist ein unabhängiges Projekt. Es gehört nicht zu Hornresp, David McBean oder den genannten Treiberherstellern. Name und Konstruktionen von Paraflex stammen von Matthew Morgan J. und der <a href="https://github.com/High-Order-Quarterwave-Society">High Order Quarterwave Society</a>.',
 }
 

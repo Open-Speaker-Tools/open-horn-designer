@@ -12,6 +12,7 @@ WURZEL = HIER.parent
 REPO = 'https://github.com/Open-Speaker-Tools/open-horn-designer'
 ADRESSE = 'https://open-speaker-tools.github.io/open-horn-designer/'
 POST = 'openspeakertools@gmail.com'
+DISCORD = 'https://discord.gg/HHF4FhNdEd' # steht auch in den READMEs, CONTRIBUTING.md und .github/ISSUE_TEMPLATE/config.yml
 ziel = Path(sys.argv[1])
 marke = sys.argv[2] if len(sys.argv) > 2 else ''
 
@@ -112,7 +113,7 @@ def fuelle(text, werte):
 for s, T in SPRACHEN.items():
     w = '../' * T['ordner'].count('/')
     zahl, hersteller = treiber(s)
-    werte = {'repo': REPO, 'anleitung': T['anleitung'], 'automatik': T['automatik'], 'release': f'{REPO}/releases/tag/{marke}', 'version': marke.lstrip('v'), 'treiber': zahl, 'hersteller': hersteller}
+    werte = {'repo': REPO, 'discord': DISCORD, 'anleitung': T['anleitung'], 'automatik': T['automatik'], 'release': f'{REPO}/releases/tag/{marke}', 'version': marke.lstrip('v'), 'treiber': zahl, 'hersteller': hersteller}
     werte |= {'ohd_' + x.split('.')[0]: f'{REPO}/releases/download/{marke}/ohd-{x}' if marke else f'{REPO}/releases' for x in ('mac.zip', 'windows.zip', 'linux.tar.gz')}
     f = lambda text: fuelle(text, werte)
     kopf = lambda k: f'<h2>{f(T[k][0])}</h2><p>{f(T[k][1])}</p>'
@@ -179,7 +180,7 @@ for s, T in SPRACHEN.items():
 <section class="breit einrichten"><h3>{T['einrichten'][0]}</h3><ol>{schritte}</ol>{VERBINDEN}<p class="lokal">{f(T['einrichten'][2])}</p></section>
 </div>
 <section class="breit spalten"><div><h2>{T['hornresp'][0]}</h2>{f(T['hornresp'][1])}</div><div><h2>{T['gleich'][0]}</h2>{T['gleich'][1]}{tabelle(T['gleich'][2], T['gleich'][3])}{f(T['gleich'][4])}</div></section>
-<section class="breit paar" id="feedback"><div class="text">{kopf('feedback')}<p>{T['feedback'][2]}</p><div class="tun"><a class="knopf" href="{REPO}/issues/new/choose">{T['feedback'][3]}</a><a class="knopf leer" href="mailto:{POST}?subject=Open%20Horn%20Designer">{T['feedback'][4]}</a></div></div><div class="vorfuehrung">{film('feedback', s, w, T['aufnahme'] + 'Feedback')}<p class="klein">{spiel}</p></div></section>
+<section class="breit paar" id="feedback"><div class="text">{kopf('feedback')}<p>{T['feedback'][5]}</p><p>{T['feedback'][2]}</p><div class="tun"><a class="knopf" href="{DISCORD}">{T['feedback'][6]}</a><a class="knopf leer" href="{REPO}/issues/new/choose">{T['feedback'][3]}</a><a class="knopf leer" href="mailto:{POST}?subject=Open%20Horn%20Designer">{T['feedback'][4]}</a></div></div><div class="vorfuehrung">{film('feedback', s, w, T['aufnahme'] + 'Feedback')}<p class="klein">{spiel}</p></div></section>
 <section class="breit laden" id="download"><div class="text"><h2>{T['laden']}</h2>{f(T['laden_da' if da else 'laden_fehlt'])}<div class="tun">{laden}</div></div><div class="text"><p>{T['stern_text']}</p>{stern}</div></section>
 {start}</main>
 <footer><div class="breit"><ul>{links(T['fuss_links'])}</ul><p>{T['fuss']}</p></div></footer>

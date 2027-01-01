@@ -4,6 +4,7 @@
 
 Thank you for helping! English and German are both fine.
 
+- **Want to talk or plan new tools together?** Join us on [Discord](https://discord.gg/HHF4FhNdEd).
 - **Found a bug or have an idea?** Click “Feedback” in the app or open an [issue](https://github.com/Open-Speaker-Tools/open-horn-designer/issues/new/choose). If a result looks wrong, attach the exported design (`.json`).
 - **Add a driver:** no programming needed, see [Adding drivers](docs/en/drivers.md). Only values from public datasheets, always with the source.
 - **Add a language:** no programming needed, see [Adding a language](docs/en/languages.md).
@@ -18,6 +19,7 @@ Contributions are published under the [GPL-3.0](LICENSE). Please also follow the
 
 Danke fürs Mithelfen! Deutsch und Englisch sind beide in Ordnung.
 
+- **Mitreden oder neue Werkzeuge planen?** Komm auf unseren [Discord](https://discord.gg/HHF4FhNdEd).
 - **Fehler gefunden oder eine Idee?** Klick in der App auf „Feedback“ oder schreib ein [Issue](https://github.com/Open-Speaker-Tools/open-horn-designer/issues/new/choose). Sieht ein Ergebnis falsch aus, häng den exportierten Entwurf (`.json`) an.
 - **Treiber ergänzen:** ohne Programmieren, siehe [Treiber ergänzen](docs/de/treiber.md). Nur Werte aus öffentlichen Datenblättern, immer mit Quelle.
 - **Sprache ergänzen:** ohne Programmieren, siehe [Sprache ergänzen](docs/de/sprachen.md).

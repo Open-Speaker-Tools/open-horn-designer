@@ -1,5 +1,8 @@
 blank_issues_enabled: true
 contact_links:
+  - name: Discord
+    url: https://discord.gg/HHF4FhNdEd
+    about: Questions, ideas and building new tools together.
   - name: Manual (English)
     url: https://github.com/Open-Speaker-Tools/open-horn-designer/blob/main/docs/en/manual.md
     about: Installing, first steps and all functions.

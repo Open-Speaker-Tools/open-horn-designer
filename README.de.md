@@ -22,7 +22,7 @@ Basshörner, Tapped Horns, Paraflex und Subwoofer. Eine kostenlose Hornresp-Alte
 [![Für Windows laden](https://img.shields.io/badge/F%C3%BCr%20Windows%20laden-.exe-5A93E0?style=for-the-badge)](https://github.com/Open-Speaker-Tools/open-horn-designer/releases/latest/download/open-horn-designer-setup.exe)
 [![Für Linux laden](https://img.shields.io/badge/F%C3%BCr%20Linux%20laden-.AppImage-5A93E0?style=for-the-badge)](https://github.com/Open-Speaker-Tools/open-horn-designer/releases/latest/download/open-horn-designer-x86_64.AppImage)
 
-[Laden](#laden) · [Suche](#finde-die-passende-box) · [Frag eine KI](#frag-eine-ki) · [Funktionen](#was-die-app-sonst-noch-kann) · [Feedback](#feedback) · [Anleitung](docs/de/anleitung.md) · [Befehlszeile und KI](docs/de/automatisierung.md) · [Mitmachen](CONTRIBUTING.md#deutsch)
+[Laden](#laden) · [Suche](#finde-die-passende-box) · [Frag eine KI](#frag-eine-ki) · [Funktionen](#was-die-app-sonst-noch-kann) · [Feedback](#feedback) · [Anleitung](docs/de/anleitung.md) · [Befehlszeile und KI](docs/de/automatisierung.md) · [Discord](https://discord.gg/HHF4FhNdEd) · [Mitmachen](CONTRIBUTING.md#deutsch)
 
 </div>
 
@@ -313,6 +313,8 @@ Die Zeit hängt von deinem Rechner ab und davon, wie viele Maße du veränderst.
 ## Feedback
 
 Open Horn Designer ist noch in Arbeit. Schreib uns, was nicht stimmt, was fehlt und was dir gefällt: Davon hängt ab, was als Nächstes kommt.
+
+**[Komm auf unseren Discord](https://discord.gg/HHF4FhNdEd)**: Dort entwickeln wir Open Horn Designer gemeinsam weiter und bauen die Werkzeuge für Lautsprecher, die wir uns schon immer gewünscht haben. Stell Fragen, schlag Funktionen vor und zeig, was du gerade baust. Fehler kannst du weiter auch auf GitHub melden.
 
 In der App klickst du unten links auf „Feedback“, schreibst deine Nachricht und wählst GitHub oder E-Mail. Die App-Version und dein System stehen schon drin, und abgeschickt wird erst, wenn du selbst auf Senden klickst.
 
