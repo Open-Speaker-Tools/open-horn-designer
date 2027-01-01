@@ -68,9 +68,11 @@ String? setzeFeld(App a, Wert w, double v) {
   if (k == 'tap' && x >= n) return tr('Nach dem Treiber muss noch ein Abschnitt kommen. Möglich ist hier höchstens {0}.', [n - 1]);
   if (p == 'th.tap1' && x >= hole(d, 'th.tap2')) return tr('Vorn muss vor hinten liegen.');
   if (p == 'th.tap2' && (x <= hole(d, 'th.tap1') || x > n)) return tr('Möglich ist hier {0} bis {1}.', [fmt(hole(d, 'th.tap1') + 1, 0), n]);
-  if (p == 'ch.ap' && x > 0 && !(zahl(b, 'vtc') > 0)) return tr('Dieser Kanal braucht eine Vorkammer. Trag zuerst Vtc ein.');
+  if (k == 'ap' && x > 0 && !(zahl(b, 'vtc') > 0)) return tr('Dieser Kanal braucht eine Vorkammer. Trag zuerst Vtc ein.');
+  if (p == 'th.pa' && x > 0 && !(zahl(b, 'vrc') > 0)) return tr('Dieser Port braucht eine Kammer. Trag zuerst Vrc ein.');
   return a.aendere('${w.kurz.isEmpty ? tr(w.name) : w.kurz} ${knapp(x, 4)} ${w.einheit}'.trim(), (d) {
-    if (p == 'ch.vtc' && x == 0) d['ch']['ap'] = 0;
+    if (k == 'vtc' && x == 0 && zahl(block(d), 'ap') > 0) block(d)['ap'] = 0;
+    if (p == 'th.vrc' && x == 0 && zahl(block(d), 'pa') > 0) block(d)['pa'] = 0;
     if (k == 'fr' && x > 0 && block(d).containsKey('fill')) block(d)['fill'] = 0;
     setzeWert(d, p, x);
     if (p.startsWith('drv.')) d['src'][p] = 'e';
@@ -127,7 +129,7 @@ class Treiberkopf extends StatelessWidget {
 
 Widget _treiberkopf(Json d) {
   final v = d['drv'], n = v['n'] as num;
-  return Treiberkopf('${v['label']}', '${n > 1 ? tr('{0} Stück, {1}', [n, tr('${v['wiring']}')]) : tr('1 Stück')}, ${fmt(v['pe'], 0)} W');
+  return Treiberkopf('${v['label']}', '${n > 1 ? tr('{0} Stück, {1}', [n, schaltungstext(n.toInt(), '${v['wiring']}')]) : tr('1 Stück')}, ${fmt(v['pe'], 0)} W');
 }
 
 Widget kennwertfelder(Json d) {
@@ -226,10 +228,10 @@ const wertekarten = <String, List<(String, List<String>)>>{
   'br': [('Gehäuse', ['vb']), ('Dämmung', ['fill']), _port],
   'bp': [('Kammern', ['vr', 'vf']), ('Dämmung der hinteren Kammer', ['fr', 'fill']), _port],
   'tl': [],
-  'th': [('Sitz des Treibers', ['tap1', 'tap2'])],
+  'th': [('Sitz des Treibers', ['tap1', 'tap2']), ('Vorkammer', ['vtc', 'atc', 'ap', 'lp']), ('Kammer hinter der Membran', ['vrc', 'lrc', 'pa', 'pl'])],
   'pm': [('Gehäuse', ['vb']), ('Dämmung', ['fill']), ('Passivmembran', ['np', 'sp', 'mmp', 'mz', 'cmp', 'rmp'])],
-  'horn': [..._rk, ('Port der Rückkammer', ['pa', 'pl', 'pq']), ('Vorkammer', ['vtc', 'atc']), ('Mündung', ['zu'])],
-  'od': [('Sitz des Treibers', ['tap']), ..._rk, ('Mündung', ['zu'])],
+  'horn': [..._rk, ('Port der Rückkammer', ['pa', 'pl', 'pq']), ('Vorkammer', ['vtc', 'atc', 'ap', 'lp']), ('Mündung', ['zu'])],
+  'od': [('Sitz des Treibers', ['tap']), ..._rk, ('Port', ['pa', 'pl', 'pq']), ('Vorkammer', ['vtc', 'atc', 'ap', 'lp']), ('Mündung', ['zu'])],
   'ch': [('Sitz des Treibers', ['tap']), ('Vorkammer', ['vtc', 'atc', 'ap', 'lp']), ('Kammer hinten', ['vrc'])],
   'ph': [('Hinterer Weg', ['art', 's6', 'l5', 's8', 'l6', 's9', 'l7']), ('Dämmung des hinteren Wegs', ['fr5', 'fr6', 'fr7'])],
   'pf': [('Kammer vor der Membran', ['vc']), ('Kurzer Weg', ['ls', 'ss']), ('Langer Weg', ['ll', 'sl']), ('Mündung', ['sm', 'le'])],
@@ -264,6 +266,7 @@ class AlleWerte extends StatelessWidget {
         if (l.contains('art'))
           for (final (k, n) in [('f6', tr('Form der Abschnitte 5 und 6')), ('f7', tr('Form von Abschnitt 7'))])
             wahl(n, 'ph.$k', [for (final (i, f) in phFormen.indexed) (i, tr(formNamen[f]!))]),
+        if (t == 'od' && l.contains('pa')) Hinweis(tr('Bei offenem Horn sitzt der Port an der Rückkammer, bei geschlossenem im Horn vor dem letzten Abschnitt.')),
         if (l.contains('zu')) wahl(tr('Ende des Horns'), '$t.zu', [(0, tr('offen')), (1, tr('geschlossen'))]),
         if (l.contains('fill'))
           if (zahl(b, 'fr') > 0)
@@ -285,8 +288,11 @@ class AlleWerte extends StatelessWidget {
       ...karten,
       Karte(tr('Treiber'), [const SizedBox(height: 12), _treiberkopf(d), const SizedBox(height: 6), ...alle('drv'), const SizedBox(height: 12), kennwertfelder(d), const SizedBox(height: 14), Vergleichsliste(a)], aktion: Row(mainAxisSize: MainAxisSize.min, children: [_wechseln(a), const SizedBox(width: 6), _vergleichen(a)])),
       Karte(tr('Mehrere Treiber'), [
-        _zahl(context, hole(d, 'drv.n'), '', 0, tr('Anzahl Treiber'), (v) => _pruefBereich(v, 1, 16, tr('Anzahl')) ?? a.aendere(tr('Anzahl Treiber: {0}', [v.round()]), (d) => d['drv']['n'] = v.round()), kurz: 'n', id: 'drv.n'),
-        wahl(tr('Verschaltung'), 'drv.wiring', [('parallel', tr('parallel')), ('seriell', tr('seriell'))]),
+        _zahl(context, hole(d, 'drv.n'), '', 0, tr('Anzahl Treiber'), (v) => _pruefBereich(v, 1, 16, tr('Anzahl')) ?? a.aendere(tr('Anzahl Treiber: {0}', [v.round()]), (d) {
+          d['drv']['n'] = v.round();
+          if (!schaltungen(v.round()).contains(d['drv']['wiring'])) d['drv']['wiring'] = 'parallel';
+        }), kurz: 'n', id: 'drv.n'),
+        wahl(tr('Verschaltung'), 'drv.wiring', [for (final s in schaltungen((drv['n'] as num).toInt())) (s, schaltungskurz((drv['n'] as num).toInt(), s))]),
         wahl(tr('Isobarisch, zwei Treiber hintereinander'), 'drv.iso', [(0, tr('nein')), (1, tr('ja, parallel')), (2, tr('ja, in Reihe'))]),
       ]),
       Karte(tr('Genauere Schwingspule'), [

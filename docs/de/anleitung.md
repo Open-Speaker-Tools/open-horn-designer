@@ -104,6 +104,23 @@ Bei der Gruppenlaufzeit zählt der Anstieg zum Bass hin. Ein langer Weg durchs H
 
 Breite und Höhe sind Innenmaße je Port. Beim Umschalten bleibt die Fläche gleich. Gerechnet wird er wie ein runder Port mit gleicher Fläche, wie in Hornresp. Zwei Dinge fehlen dabei: Liegt der Schlitz an einer Boxenwand, stimmt er in echt etwas tiefer ab. Und in sehr flachen Schlitzen bremst die Reibung. Plane deshalb Spielraum bei der Länge ein und miss nach. „Optimieren“ behält Anzahl und Breite und sucht Höhe und Länge.
 
+### Kammern und Ports am Horn
+
+Basshorn, Tapped Horn, Compound Horn und das Horn mit seitlichem Treiber haben unter „Alle Werte“ dieselben Felder wie Hornresp:
+
+| Feld | Bedeutung |
+|---|---|
+| Vtc, Atc | Vorkammer zwischen Membran und Horn. Mit Atc rechnet die App sie als Rohr, mit 0 als reines Volumen |
+| Ap1, Lp | Kanal von der Vorkammer ins Horn |
+| Vrc, Lrc | Kammer hinter der Membran. Mit Lrc rechnet die App sie als Rohr, mit 0 als reines Volumen |
+| Ap, Lpt | Port dieser Kammer. Beim Tapped Horn führt er ins Horn, sonst nach außen |
+
+Ist das Horn mit seitlichem Treiber am Ende geschlossen, sitzt der Port im Horn vor dem letzten Abschnitt. Eine Hornresp-Datei fasst entweder Ap1 und Lp oder Ap und Lpt. Nutzt ein Entwurf beides, lässt er sich nicht als Hornresp-Datei speichern.
+
+### Mehrere Treiber verschalten
+
+Unter „Mehrere Treiber“ stehen alle Verschaltungen, die mit der Anzahl gehen. „gemischt, 2S2P“ heißt: je 2 Treiber in Reihe, davon 2 Stränge parallel. Diese vier Treiber haben zusammen die Impedanz von einem.
+
 ## Werkzeuge
 
 ![Optimieren](../images/de/optimize.png)

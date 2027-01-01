@@ -104,6 +104,23 @@ For group delay, the rise towards the bass is what counts. A long path through t
 
 Width and height are inner dimensions of each port. Switching the shape keeps the area. It is calculated like a round port of the same area, as in Hornresp. Two things are missing: if the slot runs along a cabinet wall, the real tuning is slightly lower. And in very flat slots, friction slows the air. So leave some room in the port length and measure. “Optimize” keeps the number and width and searches height and length.
 
+### Chambers and ports of horns
+
+Bass horn, tapped horn, compound horn and the horn with the driver at the side have the same fields as Hornresp under “All values”:
+
+| Field | Meaning |
+|---|---|
+| Vtc, Atc | throat chamber between cone and horn. With Atc the app calculates it as a tube, with 0 as a pure volume |
+| Ap1, Lp | duct from the throat chamber into the horn |
+| Vrc, Lrc | chamber behind the cone. With Lrc the app calculates it as a tube, with 0 as a pure volume |
+| Ap, Lpt | port of this chamber. In a tapped horn it leads into the horn, otherwise to the outside |
+
+If the horn with the driver at the side is closed at its end, the port sits in the horn before the last segment. A Hornresp file holds either Ap1 and Lp or Ap and Lpt. A design that uses both cannot be saved as a Hornresp file.
+
+### Wiring several drivers
+
+“Multiple drivers” lists every wiring that works with the number of drivers. “mixed, 2S2P” means: 2 drivers in series per string, 2 strings in parallel. These four drivers have the impedance of a single one.
+
 ## Tools
 
 ![Optimize](../images/en/optimize.png)

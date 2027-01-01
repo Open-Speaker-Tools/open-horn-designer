@@ -50,9 +50,10 @@ String _rein(String s) => s.replaceAllMapped(
     '  fs=${u(thieleSmall(d['drv'], c: zahl(E, 'c'), rho: zahl(E, 'rho')).fs)}Hz  |entspricht Mmd = ${u(w('mmd'))} g', '  Le=${u(w('le'))}mH', '  Re=${u(w('re'))}ohm', '  ExpoLe=1', '',
     "System 'Box'", '',
   ]);
-  final reihe = n > 1 && D['wiring'] == 'seriell', T = N.treiber;
+  final reihe = inReihe(D), T = N.treiber;
   for (var i = 0; i < n; i++) {
-    final el = reihe ? '${i > 0 ? 100 + i : 1}=${i == n - 1 ? 0 : 101 + i}' : '1=0';
+    // innerhalb eines Strangs von einem Zwischenknoten zum naechsten
+    final el = '${i % reihe > 0 ? 10000 + i : 1}=${i % reihe == reihe - 1 ? 0 : 10001 + i}';
     z.addAll(["  Driver 'T${i + 1}' Def='Treiber'", '    Node=$el=${kn(T.hinten)}=${kn(T.vorn)}', '']);
   }
   void rohrstueck(String name, int a, int b, double s, double l) =>

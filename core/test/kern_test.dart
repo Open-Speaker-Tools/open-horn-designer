@@ -176,4 +176,29 @@ void main() {
     expect(d['mmd'], closeTo(80 - 8 / 3 * 1.205 * m.pow(m.sqrt(.053 / m.pi), 3) * 1000, 1e-3));
     expect(d['quelle']['abgeleitet']['Mmd'], startsWith('abgeleitet'));
   });
+
+  test('Gemischte Verschaltung und neue Kammern', () {
+    Json th(Map<String, Object> w) {
+      final d = pruefe(neu('x', 'th', drv));
+      w.forEach((k, v) => d[k.split('.').first][k.split('.').last] = v);
+      return pruefe(d);
+    }
+
+    expect(schaltungen(4), ['parallel', '2s', 'seriell']);
+    expect(schaltungen(6), ['parallel', '2s', '3s', 'seriell']);
+    // vier Treiber, je zwei in Reihe: Impedanz wie einer, halbe Spannung je Treiber
+    final f = [30.0, 60.0, 200.0];
+    double z(int n, String w) => kurven(th({'drv.n': n, 'drv.wiring': w}), f).z[2];
+    expect(z(4, '2s'), closeTo(z(4, 'seriell') / 4, 1e-9));
+    expect(z(4, '2s'), closeTo(z(4, 'parallel') * 4, 1e-9));
+    expect(() => th({'drv.n': 3, 'drv.wiring': '2s'}), throwsA(isA<Fehler>()));
+    expect(() => th({'th.ap': 100}), throwsA(isA<Fehler>()));
+    expect(() => th({'th.pa': 100}), throwsA(isA<Fehler>()));
+    final beides = th({'th.vtc': 2, 'th.ap': 200, 'th.vrc': 20, 'th.pa': 150});
+    expect(luftvolumen(beides), greaterThan(luftvolumen(th({})) + 22));
+    expect(() => schreibeHornresp(beides), throwsA(isA<Fehler>()));
+    // ein sehr kurzes Rohr wirkt wie das reine Volumen, so steht es in der Datei
+    final v = th({'th.vrc': 20, 'th.pa': 150}), g = leseHornresp(schreibeHornresp(v).text).entwurf;
+    expect(g['th']['lrc'], 1);
+  });
 }

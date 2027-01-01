@@ -288,7 +288,9 @@ Json pruefe(Object? ein) {
   }
 
   final nm = d['name'], drv = block(drvEin, drvFelder, 'drv'), wiring = drvEin.containsKey('wiring') ? drvEin['wiring'] : 'parallel';
-  if (wiring != 'parallel' && wiring != 'seriell') throw Fehler(meldung('drv.wiring muss parallel oder seriell sein'));
+  if (drv['n'] > 1 ? !schaltungen((drv['n'] as num).toInt()).contains(wiring) : wiring != 'parallel' && wiring != 'seriell' && !gemischt.hasMatch('$wiring')) {
+    throw Fehler(meldung('drv.wiring muss parallel, seriell oder zum Beispiel 2s sein (je 2 Treiber in Reihe, die Anzahl n muss dadurch teilbar sein)'));
+  }
   drv['wiring'] = wiring;
   final q = drvEin['quelle'];
   if (q != null && (q is! Map || q['hinweise'] != null && (q['hinweise'] is! List || (q['hinweise'] as List).any((x) => x is! String))) ||
@@ -345,7 +347,8 @@ Json pruefe(Object? ein) {
     if (typ == 'od' && b['tap'] >= n) throw Fehler(meldung('od.tap muss vor dem letzten Abschnitt liegen'));
     if (typ == 'th' && !(b['tap1'] < b['tap2'] && b['tap2'] <= n)) throw Fehler(meldung('th: tap1 < tap2 <= Anzahl der Abschnitte'));
     if (typ == 'ch' && b['tap'] >= n) throw Fehler(meldung('ch.tap muss vor dem letzten Abschnitt liegen'));
-    if (typ == 'ch' && b['ap'] > 0 && !(b['vtc'] > 0)) throw Fehler(meldung('ch.ap braucht eine Vorkammer ch.vtc'));
+    if (const ['horn', 'od', 'th', 'ch'].contains(typ) && zahl(b, 'ap') > 0 && !(zahl(b, 'vtc') > 0)) throw Fehler(meldung('{0}.ap braucht eine Vorkammer {0}.vtc', [typ]));
+    if (typ == 'th' && zahl(b, 'pa') > 0 && !(zahl(b, 'vrc') > 0)) throw Fehler(meldung('th.pa braucht eine Kammer th.vrc'));
     if (typ == 'ph' && n != 4) throw Fehler(meldung('ph braucht genau 4 Abschnitte (S1 bis S5)'));
   }
   final name = nm == null || nm == '' || nm == 0 || nm == false ? 'ohne Namen' : pyStr(nm);
@@ -427,7 +430,7 @@ Json jsonSchema() {
       'name': {...text, 'minLength': 1, 'maxLength': 80},
       'type': {'enum': typen.keys.toList()},
       'drv': block(drvFelder,
-          dazu: {'wiring': art(['parallel', 'seriell']), 'label': text, 'xmax_art': text, 'quelle': {'type': 'object', 'properties': {'hinweise': {'type': 'array'}}}},
+          dazu: {'wiring': art(['parallel', for (var k = 2; k < 9; k++) '${k}s', 'seriell']), 'label': text, 'xmax_art': text, 'quelle': {'type': 'object', 'properties': {'hinweise': {'type': 'array'}}}},
           frei: {'label', 'xmax_art', 'quelle'}, zusatz: drvZusatz),
       'env': block(envFelder, zusatz: envZusatz, zusatz2: {'filter': filter, 'passiv': passiv}),
     },

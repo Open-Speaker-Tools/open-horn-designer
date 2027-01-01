@@ -168,8 +168,8 @@ const befehlstabelle = <String, (String, Map<String, P>, bool)>{
     'drivers_per_box': P(_ganz, 'Treiber je Box, Standard: wie im Entwurf, sonst 1'),
     'wiring': P({
       'type': 'string',
-      'enum': ['parallel', 'series'],
-    }, 'Mehrere Treiber parallel oder in Reihe, Standard: wie im Entwurf, sonst parallel'),
+      'enum': ['parallel', '2s', '3s', '4s', 'series'],
+    }, 'Mehrere Treiber parallel, in Reihe oder gemischt: 2s heißt je zwei in Reihe, diese Stränge parallel. Standard: wie im Entwurf, sonst parallel'),
     'drivers': P(_texte, 'Nur diese Treiber, auch wenn sie abgeschaltet sind'),
     'inch': P(_zahl, 'Nur Treiber dieser Größe in Zoll'),
     'manufacturer': P(_text, 'Nur Treiber dieses Herstellers'),

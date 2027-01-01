@@ -110,6 +110,18 @@ double? abstimmung(Json d) {
   return familie.containsKey(typ) ? _familieF(typ, b, c, ang) : null;
 }
 
+/// Erlaubt sind parallel, seriell und gemischt: '2s' heisst, je zwei Treiber liegen in Reihe, diese Straenge parallel.
+final gemischt = RegExp(r'^([2-8])s$');
+
+/// So viele der n Treiber liegen in Reihe.
+int inReihe(Map drv) {
+  final n = zahl(drv, 'n', 1).toInt(), w = drv['wiring'];
+  return n < 2 ? 1 : w == 'seriell' ? n : int.parse(gemischt.firstMatch('$w')?[1] ?? '1');
+}
+
+/// Schaltungen, die mit [n] Treibern gehen: parallel, gemischt, seriell.
+List<String> schaltungen(int n) => ['parallel', for (var k = 2; k <= 8 && k < n; k++) if (n % k == 0) '${k}s', 'seriell'];
+
 /// Zwei Treiber hintereinander (isobarisch) wirken wie einer mit doppelter Masse und halber Nachgiebigkeit.
 Json ersatztreiber(Json drv) {
   final iso = zahl(drv, 'iso');
@@ -166,10 +178,10 @@ Netz netz(Json d) {
   }
 
   /// Port der Rueckkammer beim Horn, Endkorrektur wie beim Bassreflex in Hornresp.
-  void hornPort(int i) {
-    final s = w('pa') / 1e4, r = m.sqrt(s / m.pi), g = m.sqrt(2 / raumwinkel(d)), l = zahl(b, 'pl', 20) / 100, l1 = l + .1952 * m.pi * g * r, v = w('vrc') / 1000;
+  void hornPort(int i, double liter, [int? leckan]) {
+    final s = w('pa') / 1e4, r = m.sqrt(s / m.pi), g = m.sqrt(2 / raumwinkel(d)), l = zahl(b, 'pl', 20) / 100, l1 = l + .1952 * m.pi * g * r, v = liter / 1000;
     aussen(i, s, l1, 'Port');
-    if (w('pq') > 0) teile.add(Leck(i, w('pq') * rc2 / (c * m.sqrt(s / ((v + s * l / 3) * (l1 + _ea * g * r))) * v)));
+    if (w('pq') > 0) teile.add(Leck(leckan ?? i, w('pq') * rc2 / (c * m.sqrt(s / ((v + s * l / 3) * (l1 + _ea * g * r))) * v)));
   }
 
   int membran() {
@@ -178,17 +190,17 @@ Netz netz(Json d) {
     return i;
   }
 
-  int rueck() {
+  int rueck(bool port) {
     if (rueckOffen(b)) return membran();
     final r = kn();
-    if (w('pa') > 0 && w('lrc') > 0) {
+    if (port && w('lrc') > 0) {
       // Port an der Rueckwand, dazwischen die Kammer als Rohr
       final j = kn(), l = w('lrc') / 100;
       kanal(r, j, rohr(w('vrc') / 1000 / l, l, w('fr')));
-      hornPort(j);
+      hornPort(j, w('vrc'));
     } else {
       kammer(r, w('vrc'));
-      if (w('pa') > 0) hornPort(r);
+      if (port) hornPort(r, w('vrc'));
     }
     return r;
   }
@@ -248,12 +260,19 @@ Netz netz(Json d) {
         // Hoerner: Knoten nur dort, wo etwas anschliesst, dazwischen werden die Abschnitte zusammengefasst
         final segs = b['segs'] as List, nS = segs.length;
         final an = switch (typ) { 'th' => [w('tap1').toInt(), w('tap2').toInt()], 'ph' => [1, 3], 'horn' => [0], _ => [w('tap').toInt()] };
-        final zu = w('zu') > 0, stellen = {...an, nS}.toList()..sort(), no = {for (final i in stellen) if (!zu || i < nS) i: kn()};
+        final zu = w('zu') > 0, versetzt = typ == 'od' && zu && w('pa') > 0, stellen = {...an, if (versetzt) nS - 1, nS}.toList()..sort(), no = {for (final i in stellen) if (!zu || i < nS) i: kn()};
         if (stellen.first > 0) kanal(no[stellen.first]!, null, _strecke(b['a0'], segs, 0, stellen.first), um: true);
         for (var i = 1; i < stellen.length; i++) kanal(no[stellen[i - 1]]!, no[stellen[i]], _strecke(b['a0'], segs, stellen[i - 1], stellen[i]));
         if (!zu) teile.add(Oeffnung(no[nS]!, zahl(segs.last, 's') / 1e4, 'Muendung'));
         vorn = no[an.first]!;
-        void vorkammer() {
+        // Vorkammer zwischen Membran und Horn, auf Wunsch mit einem Kanal dazwischen
+        if (w('vtc') > 0) {
+          if (w('ap') > 0) {
+            // am Hals laeuft der Kanal konisch auf S1 zu, beim seitlichen Treiber ist er gerade (wie Hornresp)
+            final q = kn();
+            kanal(q, vorn, kegel(w('ap') / 1e4, (an.first > 0 ? w('ap') : w('a0')) / 1e4, zahl(b, 'lp', 5) / 100));
+            vorn = q;
+          }
           if (w('atc') > 0) {
             final q = kn(), a = w('atc') / 1e4;
             kanal(q, vorn, rohr(a, w('vtc') / 1000 / a));
@@ -265,6 +284,21 @@ Netz netz(Json d) {
         switch (typ) {
           case 'th':
             hinten = no[an[1]]!;
+            if (w('vrc') > 0) {
+              // Kammer hinter der Membran, der Port fuehrt ins Horn, ohne Endkorrektur (wie Hornresp)
+              if (w('pa') > 0) {
+                final q = kn();
+                kanal(q, hinten, rohr(w('pa') / 1e4, zahl(b, 'pl', 20) / 100));
+                hinten = q;
+              }
+              if (w('lrc') > 0) {
+                final r = kn(), l = w('lrc') / 100;
+                kanal(r, hinten, rohr(w('vrc') / 1000 / l, l));
+                hinten = r;
+              } else {
+                box(hinten, w('vrc'));
+              }
+            }
           case 'ph':
             // Aufbau aus dem Systemmodell von Hornresp
             final s6 = w('s6') / 1e4, s8 = w('s8') / 1e4, l5 = w('l5') / 100, l6 = w('l6') / 100, art = w('art').toInt();
@@ -285,23 +319,15 @@ Netz netz(Json d) {
               (vorn, hinten) = (q, art == 3 ? r : no[3]!);
             }
           case 'ch':
-            if (w('vtc') > 0) {
-              if (w('ap') > 0) {
-                // am Hals laeuft der Kanal konisch auf S1 zu, beim seitlichen Treiber ist er gerade (wie Hornresp)
-                final q = kn();
-                kanal(q, vorn, kegel(w('ap') / 1e4, (w('tap') > 0 ? w('ap') : w('a0')) / 1e4, w('lp') / 100));
-                vorn = q;
-              }
-              vorkammer();
-            }
             hinten = kn();
             final o = kn(), s2 = b['segs2'] as List;
             if (w('vrc') > 0) box(hinten, w('vrc'));
             kanal(hinten, o, _strecke(b['a5'], s2, 0, s2.length));
             teile.add(Oeffnung(o, zahl(s2.last, 's') / 1e4, 'Muendung hinten'));
           default:
-            if (typ == 'horn' && w('vtc') > 0) vorkammer();
-            hinten = rueck();
+            // geschlossenes Horn mit Port vor dem letzten Abschnitt, undicht am Treiber (beides wie Hornresp), sonst sitzt der Port an der Rueckkammer
+            if (versetzt) hornPort(no[nS - 1]!, hornvolumen(b), vorn);
+            hinten = rueck(!versetzt && w('pa') > 0);
         }
     }
   }
@@ -309,7 +335,7 @@ Netz netz(Json d) {
   // Paraflex: Impedanz wie in Hornresp am Anfang von Abschnitt 2 ins Horn hinein
   final hals = typ == 'ph' ? zahl((b['segs'] as List)[1], 'von', zahl((b['segs'] as List)[0], 's')) / 1e4 : (const ['horn', 'od', 'th', 'ch'].contains(typ) ? w('a0') / 1e4 : sd);
   final treiber = Treiber(re: t('re'), le: t('le', 1e-3), leb: t('leb', 1e-3), ke: t('ke'), rss: t('rss'), bl: t('bl'), mmd: t('mmd', 1e-3), cms: t('cms', 1e-3), rms: t('rms'), vl: t('vl') > 0,
-      ams: t('ams', 1e-3), sd: t('sd', 1e-4), xmax: t('xmax', 1e-3), pe: t('pe'), n: t('n').toInt(), seriell: D['wiring'] == 'seriell' && t('n') > 1, vorn: vorn, hinten: hinten);
+      ams: t('ams', 1e-3), sd: t('sd', 1e-4), xmax: t('xmax', 1e-3), pe: t('pe'), n: t('n').toInt(), reihe: inReihe(D), vorn: vorn, hinten: hinten);
   return Netz(n, teile, treiber, hals, hals: typ == 'ph' ? teile.whereType<Kanal>().elementAt(1) : null);
 }
 
@@ -341,6 +367,19 @@ double phS7(Map b) {
   };
 }
 
+/// Luft (L) in den Hornabschnitten.
+double hornvolumen(Map b) {
+  var v = 0.0;
+  for (final (li, an) in const [('segs', 'a0'), ('segs2', 'a5')]) {
+    var a = zahl(b, an);
+    for (final s in (b[li] ?? const []) as List) {
+      v += volumen(s['form'], zahl(s, 'von', a), zahl(s, 's'), zahl(s, 'l'), zahl(s, 't', hypT)) / 1000;
+      a = zahl(s, 's');
+    }
+  }
+  return v;
+}
+
 /// Luft in Kammern, Kanaelen und Ports (L). Ohne Holz, Treiber und Versteifung.
 double luftvolumen(Json d) {
   final typ = d['type'] as String, b = d[typ] as Map;
@@ -354,17 +393,10 @@ double luftvolumen(Json d) {
   if (familie[typ] case (_, final ports)) {
     return kammern(typ).fold(0.0, (v, k) => v + w('v$k')) + ports.keys.fold(0.0, (v, i) => v + w('a$i') * w('l$i')) / 1000;
   }
-  var v = 0.0;
-  for (final (li, an) in const [('segs', 'a0'), ('segs2', 'a5')]) {
-    var a = w(an);
-    for (final s in (b[li] ?? const []) as List) {
-      v += volumen(s['form'], zahl(s, 'von', a), zahl(s, 's'), zahl(s, 'l'), zahl(s, 't', hypT)) / 1000;
-      a = zahl(s, 's');
-    }
-  }
+  var v = hornvolumen(b);
   if (typ == 'ph') {
     return v + (volumen(phFormen[w('f6').toInt()], w('s6'), w('s8'), w('l5') + w('l6')) + volumen(phFormen[w('f7').toInt()], w('s8'), w('s9'), w('l7'))) / 1000;
   }
-  if (typ == 'ch' && w('vtc') > 0 && w('ap') > 0) v += kon(w('ap'), w('tap') > 0 ? w('ap') : w('a0'), w('lp'));
+  if (w('vtc') > 0 && w('ap') > 0) v += kon(w('ap'), w('tap') > 0 || typ == 'th' ? w('ap') : w('a0'), zahl(b, 'lp', 5));
   return v + (rueckOffen(b) ? 0 : w('vrc') + w('pa') * (w('pa') > 0 ? zahl(b, 'pl', 20) : 0) / 1000) + w('vtc');
 }

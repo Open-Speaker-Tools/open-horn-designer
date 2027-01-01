@@ -88,8 +88,8 @@ final class Leistung {
 /// Pegel, den die Treiber ohne Gehaeuse oberhalb ihrer Resonanz bei der Messspannung machen (dB in 1 m).
 double grundpegel(Json d) {
   final D = d['drv'] as Map, e = d['env'] as Map, n = zahl(D, 'n', 1), sd = zahl(D, 'sd') / 1e4, r = m.sqrt(sd / m.pi), rho = zahl(e, 'rho', 1.205);
-  final masse = zahl(D, 'mmd') / 1000 + 16 / 3 * rho * r * r * r, seriell = D['wiring'] == 'seriell' && n > 1;
-  final p = rho * zahl(D, 'bl') * sd * (seriell ? 1 : n) * zahl(e, 'u', 2.83) / (zahl(e, 'ang', 2) * m.pi * zahl(D, 're') * masse);
+  final masse = zahl(D, 'mmd') / 1000 + 16 / 3 * rho * r * r * r;
+  final p = rho * zahl(D, 'bl') * sd * n / inReihe(D) * zahl(e, 'u', 2.83) / (zahl(e, 'ang', 2) * m.pi * zahl(D, 're') * masse);
   return 20 * m.log(p / 2e-5) / m.ln10;
 }
 

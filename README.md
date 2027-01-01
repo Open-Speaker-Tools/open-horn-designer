@@ -261,11 +261,14 @@ Filters, crossover, lossy voice coil and similar extras were compared too. Most 
 
 The four Paraflex layouts PH1 to PH4 agree within 0.001 dB, and within 0.01 dB with damping material in the rear segments.
 
+Throat chamber, rear chamber and ports of the tapped horn, the horn with the driver at the side and the bass horn were compared in 26 further cases, including drivers in mixed wiring (2S2P, 2S3P). Without a port to the outside the SPL differs by at most 0.001 dB, with a port by 0.05 dB. Chambers calculated as a tube with a port differ by up to 0.21 dB at 10 kHz.
+
 What you should know:
 
 - **All results are simulated, not measured.** Like Hornresp, the engine calculates in 1D, and none of the boxes has been measured yet. Measure the finished box before you run it at full power.
 - For three rare bandpass types the comparison is limited: two were checked by impedance only, one not at all, because the Hornresp output itself was not plausible there.
 - Traktrix and OS waveguide shapes, multiple ports and the simplified Paraflex have not been compared with Hornresp.
+- These Hornresp layouts are still missing: open baffle, ripole, horns with several drivers at different positions (ME), stubbed horns (SH), CH2, CH3 and a second port on the throat chamber of the tapped horn.
 - Damping in chambers, directivity, air distortion, power compression and room influence are estimates.
 - 1D works well for bass as long as the ducts are narrow compared with the wavelength. Folds and detailed radiation need a 3D calculation.
 

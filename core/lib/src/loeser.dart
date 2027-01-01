@@ -47,17 +47,19 @@ final class Leck extends Bauteil {
 final class Treiber {
   final double re, le, leb, ke, rss, bl, mmd, cms, rms, ams, sd, xmax, pe;
   final int n, vorn, hinten;
-  final bool seriell;
+
+  /// So viele Treiber liegen elektrisch in Reihe, n / reihe solche Straenge parallel.
+  final int reihe;
 
   /// Spule mit Verlusten: Naeherung aus Le und Re, wenn das genauere Modell (leb, ke, rss) nicht angegeben ist.
   final bool vl;
   const Treiber({required this.re, required this.le, this.leb = 0, this.ke = 0, this.rss = 0, required this.bl, required this.mmd, required this.cms,
-      required this.rms, this.ams = 0, required this.sd, required this.xmax, required this.pe, this.n = 1, this.seriell = false, this.vl = false, required this.vorn, required this.hinten});
+      required this.rms, this.ams = 0, required this.sd, required this.xmax, required this.pe, this.n = 1, this.reihe = 1, this.vl = false, required this.vorn, required this.hinten});
 
   /// Faktor auf Bl fuer Schall und Hub. Strom und Impedanz bleiben. An Kurven aus Hornresp ("Lossy Le") abgelesen.
   double get verlustfaktor => vl && le > 0 && leb == 0 && ke == 0 && rss == 0 ? m.min(1, .7233998 - .1800622 * log10(le * 1e3 / re)) : 1;
 
-  Treiber mitBl(double x) => Treiber(re: re, le: le, bl: x, mmd: mmd, cms: cms, rms: rms, ams: ams, sd: sd, xmax: xmax, pe: pe, n: n, seriell: seriell, vorn: vorn, hinten: hinten);
+  Treiber mitBl(double x) => Treiber(re: re, le: le, bl: x, mmd: mmd, cms: cms, rms: rms, ams: ams, sd: sd, xmax: xmax, pe: pe, n: n, reihe: reihe, vorn: vorn, hinten: hinten);
 }
 
 final class Netz {
@@ -279,12 +281,12 @@ final class Rechner {
     }
 
     final K = wiederverwenden && !alles ? _ein : Kurven(f, mehr: alles ? Mehr([for (final x in op) x.name], F) : null);
-    final q = Float64List(N * 2), nd = d.n.toDouble(), ser = d.seriell && d.n > 1;
+    final q = Float64List(N * 2), nd = d.n.toDouble(), nr = d.reihe.toDouble(), np = nd / nr;
     final pas = [for (final x in o.passiv) if (x.wirkt) x], mitWeiche = pas.isNotEmpty;
-    final rgE = mitWeiche ? 0.0 : (ser ? o.rg / nd : o.rg * nd), uE = ser ? o.u / nd : o.u, U = o.u;
+    final rgE = mitWeiche ? 0.0 : o.rg * np / nr, uE = o.u / nr, U = o.u;
     final genau = d.leb != 0 || d.ke != 0 || d.rss != 0, v = d.vorn, h = d.hinten;
     final vv = (v * N + v) * 2, hh = (h * N + h) * 2, vh = (v * N + h) * 2, hv = (h * N + v) * 2;
-    final ut0 = m.sqrt(d.pe * d.re) * (ser ? nd : 1), wx = 10 * log10(rho * c / ang / 4e-10), M = K.mehr;
+    final ut0 = m.sqrt(d.pe * d.re) * nr, wx = 10 * log10(rho * c / ang / 4e-10), M = K.mehr;
 
     for (var i = 0; i < F; i++) {
       final wi = w[i], yo = i * B;
@@ -328,10 +330,8 @@ final class Rechner {
       final sr = (fr * mr + fi * mi) * mn, si = (fi * mr - fr * mi) * mn;
       final a0 = uE - d.bl * sr, b0 = -d.bl * si;
       var ir = (a0 * er + b0 * ei) * en, ii = (b0 * er - a0 * ei) * en;
-      if (!ser) {
-        ir *= nd;
-        ii *= nd;
-      }
+      ir *= np;
+      ii *= np;
       var i2 = ir * ir + ii * ii;
       final jn = U / i2;
       var zr = ir * jn - (mitWeiche ? 0 : o.rg), zi = -ii * jn, hr = 1.0, hi = 0.0, g = 1.0, ig = 0.0, ub = 0.0;

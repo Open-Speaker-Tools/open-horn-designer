@@ -25,7 +25,7 @@ double _vorrang(Fund f) => f.punkte - 3 * f.verstoss;
 /// Entwurf [basis] mit einem anderen Treiber, Zahl und Schaltung bleiben. [endstufe]: Leistung je Treiber (W), daraus folgt die Spannung nach seinem Gleichstromwiderstand.
 /// So haben Treiber mit 4 und 8 Ohm gleich viel Leistung zur Verfuegung. Ohne Angabe reicht die Endstufe fuer alles, was der Treiber vertraegt.
 Json mitTreiber(Json basis, Json drv, [double? endstufe]) {
-  final n = basis['drv']['n'], w = basis['drv']['wiring'], reihe = w == 'seriell' ? zahl(basis['drv'], 'n') : 1.0;
+  final n = basis['drv']['n'], w = basis['drv']['wiring'], reihe = inReihe(basis['drv']);
   final u = reihe * m.sqrt((endstufe ?? zahl(drv, 'pe') * 1.01) * zahl(drv, 're')), egal = endstufe == null && zahl(basis['env'], 'wirk') > 0;
   return pruefe({
     ...basis,

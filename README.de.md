@@ -261,11 +261,14 @@ Auch Filter, Weiche, Spule mit Verlusten und ähnliche Zusätze sind verglichen.
 
 Die vier Paraflex-Arten PH1 bis PH4 stimmen auf 0,001 dB überein, mit Dämmstoff in den hinteren Abschnitten auf 0,01 dB.
 
+Vorkammer, Rückkammer und Ports beim Tapped Horn, beim Horn mit seitlichem Treiber und beim Basshorn sind in 26 weiteren Fällen verglichen, auch mit gemischt verschalteten Treibern (2S2P, 2S3P). Ohne Port nach außen liegt der Pegel höchstens 0,001 dB auseinander, mit Port 0,05 dB. Als Rohr gerechnete Kammern mit Port weichen bei 10 kHz bis 0,21 dB ab.
+
 Das solltest du wissen:
 
 - **Alle Ergebnisse sind simuliert, nicht gemessen.** Wie Hornresp rechnet der Kern in 1D, und gemessen ist noch keine der Boxen. Miss die fertige Box nach, bevor du sie voll belastest.
 - Bei drei seltenen Bandpässen ist der Vergleich eingeschränkt: Zwei sind nur über die Impedanz geprüft, einer gar nicht, weil die Ausgabe von Hornresp dort selbst nicht plausibel war.
 - Traktrix, OS-Waveguide, mehrere Ports und die vereinfachte Paraflex sind nicht mit Hornresp verglichen.
+- Diese Aufbauten aus Hornresp fehlen noch: offene Schallwand, Ripol, Hörner mit mehreren Treibern an verschiedenen Stellen (ME), Stichkanal-Hörner (SH), CH2, CH3 und ein zweiter Port an der Vorkammer des Tapped Horns.
 - Dämmstoff in Kammern, Bündelung, Klirr der Luft, Leistungskompression und Raumeinfluss sind Schätzungen.
 - 1D passt gut im Bass, solange die Kanäle schmal gegen die Wellenlänge sind. Faltungen und genaue Abstrahlung brauchen eine 3D-Rechnung.
 

@@ -2,6 +2,8 @@
 /// Die Texte stehen hier deutsch und werden erst beim Anzeigen mit [tr] uebersetzt.
 library;
 
+import 'package:horn_kern/horn_kern.dart' show inReihe;
+
 import 'sprache.dart';
 
 /// Ein Eingabefeld: Kuerzel, Name, Pfad im Entwurf, Einheit, Nachkommastellen, kleinster und groesster Wert.
@@ -32,6 +34,18 @@ const bauformen = <String, String>{
 
 /// Name der Bauform in der aktiven Sprache.
 String formName(String typ) => tr(bauformen[typ]!);
+
+/// Verschaltung von [n] Treibern in Worten.
+String schaltungstext(int n, String s) {
+  final k = inReihe({'n': n, 'wiring': s});
+  return s == 'parallel' ? tr('parallel') : s == 'seriell' ? tr('seriell') : tr('je {0} in Reihe, {1} parallel', [k, n ~/ k]);
+}
+
+/// Kurz fuer die Auswahl: 2S2P heisst je 2 in Reihe, 2 Straenge parallel.
+String schaltungskurz(int n, String s) {
+  final k = inReihe({'n': n, 'wiring': s});
+  return s == 'parallel' ? tr('parallel') : s == 'seriell' ? tr('seriell') : tr('gemischt, {0}', ['${k}S${n ~/ k}P']);
+}
 
 /// Kurzer Name in der Leiste, wo der ganze nicht hinpasst.
 String leistenName(String typ) => typ == 'ph' ? tr('Paraflex') : formName(typ);
@@ -122,6 +136,14 @@ const werte = <String, List<Wert>>{
   'th': [
     (kurz: 'T1', name: 'Treiber vorn nach Abschnitt', pfad: 'th.tap1', einheit: '', stellen: 0, min: 1, max: 3),
     (kurz: 'T2', name: 'Treiber hinten nach Abschnitt', pfad: 'th.tap2', einheit: '', stellen: 0, min: 2, max: 4),
+    (kurz: 'Vtc', name: 'Vorkammer', pfad: 'th.vtc', einheit: 'L', stellen: 4, min: 0, max: 1000),
+    (kurz: 'Atc', name: 'Querschnitt der Vorkammer, 0 = reines Volumen', pfad: 'th.atc', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Ap1', name: 'Kanal Vorkammer zum Horn, 0 = keiner', pfad: 'th.ap', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Lp', name: 'Länge dieses Kanals', pfad: 'th.lp', einheit: 'cm', stellen: 2, min: 0.01, max: 100000),
+    (kurz: 'Vrc', name: 'Kammer hinter der Membran, 0 = keine', pfad: 'th.vrc', einheit: 'L', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Lrc', name: 'Tiefe dieser Kammer, 0 = reines Volumen', pfad: 'th.lrc', einheit: 'cm', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Ap', name: 'Port ins Horn, 0 = Kammer direkt am Horn', pfad: 'th.pa', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Lpt', name: 'Länge dieses Ports', pfad: 'th.pl', einheit: 'cm', stellen: 2, min: 0.01, max: 100000),
   ],
   'pm': [
     (kurz: 'Vb', name: 'Volumen', pfad: 'pm.vb', einheit: 'L', stellen: 2, min: 0.01, max: 100000),
@@ -138,12 +160,19 @@ const werte = <String, List<Wert>>{
     (kurz: 'Lrc', name: 'Tiefe der Rückkammer', pfad: 'od.lrc', einheit: 'cm', stellen: 2, min: 0, max: 100000),
     (kurz: 'Fr', name: 'Dämmstoff, Widerstand', pfad: 'od.fr', einheit: 'Pa s/m²', stellen: 0, min: 0, max: 200000),
     (kurz: 'Tal', name: 'Dicke an der Rückwand, 0 = ganz gefüllt', pfad: 'od.tal', einheit: 'cm', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Ap', name: 'Port, 0 = keiner', pfad: 'od.pa', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Lpt', name: 'Länge dieses Ports', pfad: 'od.pl', einheit: 'cm', stellen: 2, min: 0.01, max: 100000),
+    (kurz: 'QL', name: 'Undichtigkeit, 0 = dicht', pfad: 'od.pq', einheit: '', stellen: 1, min: 0, max: 100),
+    (kurz: 'Vtc', name: 'Vorkammer', pfad: 'od.vtc', einheit: 'L', stellen: 4, min: 0, max: 1000),
+    (kurz: 'Atc', name: 'Querschnitt der Vorkammer, 0 = reines Volumen', pfad: 'od.atc', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Ap1', name: 'Kanal Vorkammer zum Horn, 0 = keiner', pfad: 'od.ap', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Lp', name: 'Länge dieses Kanals', pfad: 'od.lp', einheit: 'cm', stellen: 2, min: 0.01, max: 100000),
   ],
   'ch': [
     (kurz: 'T', name: 'Treiber nach Abschnitt, 0 = am Hals', pfad: 'ch.tap', einheit: '', stellen: 0, min: 0, max: 3),
     (kurz: 'Vtc', name: 'Vorkammer', pfad: 'ch.vtc', einheit: 'L', stellen: 4, min: 0, max: 1000),
     (kurz: 'Atc', name: 'Querschnitt der Vorkammer, 0 = reines Volumen', pfad: 'ch.atc', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
-    (kurz: 'Ap', name: 'Kanal Vorkammer zum Horn', pfad: 'ch.ap', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Ap1', name: 'Kanal Vorkammer zum Horn, 0 = keiner', pfad: 'ch.ap', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
     (kurz: 'Lp', name: 'Länge dieses Kanals', pfad: 'ch.lp', einheit: 'cm', stellen: 2, min: 0.01, max: 100000),
     (kurz: 'Vrc', name: 'Kammer hinten', pfad: 'ch.vrc', einheit: 'L', stellen: 2, min: 0, max: 100000),
   ],
@@ -263,6 +292,8 @@ const werte = <String, List<Wert>>{
     (kurz: 'QL', name: 'Undichtigkeit, 0 = dicht', pfad: 'horn.pq', einheit: '', stellen: 1, min: 0, max: 100),
     (kurz: 'Vtc', name: 'Vorkammer', pfad: 'horn.vtc', einheit: 'L', stellen: 4, min: 0, max: 1000),
     (kurz: 'Atc', name: 'Querschnitt der Vorkammer, 0 = reines Volumen', pfad: 'horn.atc', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Ap1', name: 'Kanal Vorkammer zum Horn, 0 = keiner', pfad: 'horn.ap', einheit: 'cm²', stellen: 2, min: 0, max: 100000),
+    (kurz: 'Lp', name: 'Länge dieses Kanals', pfad: 'horn.lp', einheit: 'cm', stellen: 2, min: 0.01, max: 100000),
   ],
   'pf': [
     (kurz: 'Vc', name: 'Kammer vor der Membran', pfad: 'pf.vc', einheit: 'L', stellen: 2, min: 0.01, max: 100000),

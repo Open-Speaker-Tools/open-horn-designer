@@ -8,6 +8,8 @@ First preview.
 
 - App for Windows (installer), Mac (disk image) and Linux (AppImage) in English and German, with 20 enclosure types
 - Limits of the input fields are as wide as in Hornresp, with two decimals for dimensions and driver values
+- Tapped horn and horn with the driver at the side: throat chamber with duct (`vtc`, `atc`, `ap`, `lp`), chamber and port behind the cone (`vrc`, `lrc`, `pa`, `pl`). A closed horn with the driver at the side can have a port before its last segment. Hornresp files with these values can be read and written
+- Several drivers in mixed wiring, for example 2S2P (`drv.wiring` = `2s`), also in the driver search
 - Bandpass, multi-chamber reflex, compound horn and Paraflex designs start with dimensions that suit the driver
 - Chart and key figures stay in view while you change values. Each key figure shows its previous value, or the value of the held design
 - Second chart below the first, for example SPL and excursion, with a shared pointer
@@ -39,6 +41,7 @@ First preview.
 **Accuracy and files**
 
 - Paraflex PH1 to PH4 checked against 28 additional Hornresp cases: SPL, impedance, excursion and phase agree within 0.001 dB (0.01 dB with damping material, where Hornresp exports two decimals). Rear segments can be conical, exponential or parabolic and can hold damping material. For PH2, Hornresp shows a different acoustic impedance curve
+- Chambers and ports of horns and mixed wiring checked against 26 more Hornresp cases: SPL within 0.001 dB without a port to the outside, 0.05 dB with one (0.21 dB at 10 kHz where the rear chamber is calculated as a tube)
 - Read and write Hornresp files, export FRD, ZMA, CSV and AKABAK script
 
 **Updates**

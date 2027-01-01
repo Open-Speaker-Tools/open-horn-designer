@@ -10,7 +10,10 @@ import 'package:open_horn_designer/src/modell.dart';
 final _vorher = <String, Map<String, Object>>{
   'closed.tal': {'closed.fr': 20000}, 'horn.tal': {'horn.fr': 20000}, 'od.tal': {'od.fr': 20000}, //
   for (final t in ['br', 'bp']) for (final k in ['pb', 'ph']) '$t.$k': {'$t.pb': 12, '$t.ph': 10},
-  'horn.pl': {'horn.pa': 200}, 'horn.pq': {'horn.pa': 200}, 'horn.atc': {'horn.vtc': 5},
+  'horn.pl': {'horn.pa': 200}, 'horn.pq': {'horn.pa': 200},
+  for (final t in ['th', 'od', 'horn']) ...{'$t.atc': {'$t.vtc': 5}, '$t.ap': {'$t.vtc': 5}, '$t.lp': {'$t.vtc': 5, '$t.ap': 300}},
+  'od.pa': {'od.vrc': 40}, 'od.pl': {'od.vrc': 40, 'od.pa': 200}, 'od.pq': {'od.vrc': 40, 'od.pa': 200},
+  'th.lrc': {'th.vrc': 20}, 'th.pa': {'th.vrc': 20}, 'th.pl': {'th.vrc': 20, 'th.pa': 150},
   'ch.atc': {'ch.vtc': 5}, 'ch.ap': {'ch.vtc': 5}, 'ch.lp': {'ch.vtc': 5, 'ch.ap': 300},
   'th.tap1': {'th.tap2': 3}, 'od.tap': {'od.segs': [for (final (s, l) in [(540, 20), (1500, 100), (3600, 120)]) {'s': s, 'l': l, 'form': 'con'}]},
   'env.raumd': {'env.raumf': 30}, 'drv.leb': {'drv.ke': .05},

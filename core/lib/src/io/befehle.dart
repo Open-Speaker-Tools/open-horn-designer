@@ -416,7 +416,7 @@ Future<Json> _treiberFinden(Map a) async {
       ? kopie(vorlage) as Json
       : neu('${vorlage?['name'] ?? 'find_drivers'}', typ, {...drvs.first, 'n': vorlage?['drv']['n'] ?? 1, 'wiring': vorlage?['drv']['wiring'] ?? 'parallel'}, vorlage?['env']);
   if (a['drivers_per_box'] != null) d['drv']['n'] = a['drivers_per_box'];
-  if (a['wiring'] != null) d['drv']['wiring'] = a['wiring'] == 'series' ? 'seriell' : 'parallel';
+  if (a['wiring'] != null) d['drv']['wiring'] = a['wiring'] == 'series' ? 'seriell' : a['wiring'];
   final l = (await sucheTreiber(suchbasis(d), drvs, _zielwoerter[a['goal']]!, g, rechne: _suche, kerne: _kerne, anzahl: a['limit'], fest: fest, endstufe: (a['amplifier_w'] as num?)?.toDouble()))!;
   if (l.isEmpty) throw Fehler(meldung('Mit diesen Angaben ließ sich kein Treiber rechnen'));
   final treffer = [for (final t in l) if (t.fund.verstoss == 0) t], beste = treffer.isEmpty ? l : treffer, b0 = beste.first;

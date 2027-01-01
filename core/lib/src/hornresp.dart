@@ -52,8 +52,10 @@ double _z(Map<String, String> o, String k, [double sonst = 0]) {
 
   final (cfg, zv) = R['TRADITIONAL']!.last;
   if (!_bekannt.contains(cfg)) throw Fehler(meldung('Der Aufbau "{0}" wird noch nicht gelesen. Moeglich: {1}', [cfg, _bekannt.join(', ')]));
-  final anzahl = RegExp(r'^([1-9])([SP]?)$').firstMatch(zv.isEmpty || zv == cfg ? '1' : zv);
+  // '2S', '3P 2S' (drei Straenge mit je zwei in Reihe) , dahinter 2s oder 2p fuer isobarische Paare
+  final anzahl = RegExp(r'^(?:1|([1-9])S|([1-9])P|([1-9])P ([1-9])S)?(?: ?2([sp]))?$').firstMatch(zv == cfg ? '1' : zv);
   if (anzahl == null) throw Fehler(meldung('Die Treiberanordnung "{0}" wird noch nicht gelesen', [zv]));
+  final nReihe = int.parse(anzahl[1] ?? anzahl[4] ?? '1'), nParallel = int.parse(anzahl[2] ?? anzahl[3] ?? '1');
   for (final k in ['Sd', 'Bl', 'Cms', 'Mmd', 'Re']) if (!(_z(T, k) > 0)) throw Fehler(meldung('Hornresp-Datei: Treiberwert {0} fehlt oder ist 0', [k]));
 
   final zu = _z(S, 'Closed Mouth Flag') != 0;
@@ -66,7 +68,7 @@ double _z(Map<String, String> o, String k, [double sonst = 0]) {
   if (!cfg.startsWith('PH')) {
     final eigen = {
       'Vrc', 'Lrc', 'Fr', 'Tal', 'Vtc', 'Atc', 'Ap', 'Lpt', 'Acoustic Path Length', //
-      if (cfg.startsWith('CH')) ...['Ap1', 'Lp'] else if (sp != null && cfg == 'Nd') ...[sp, 'Cmp', 'Mmp', 'Rmp'],
+      if (sp == null) ...['Ap1', 'Lp'] else if (cfg == 'Nd') ...[sp, 'Cmp', 'Mmp', 'Rmp'],
     };
     final fremd = [for (final k in C.keys) if (!eigen.contains(k) && _z(C, k) != 0) k]..sort();
     if (fremd.isNotEmpty) nein.add(meldung('Kammerwerte {0}', [fremd.join(', ')]));
@@ -98,10 +100,20 @@ double _z(Map<String, String> o, String k, [double sonst = 0]) {
   // Daemmstoff als Schicht an der Rueckwand
   final belegt = !port && vrc > 0 && _z(C, 'Fr') > 0 && _z(C, 'Tal') > 0;
   // ohne Muendung fragt Hornresp nicht nach "masked" und rechnet die Kammer mit Port als Rohr
-  final lrc = rohr || belegt || zu && port ? _z(C, 'Lrc') : 0.0;
+  // Beim Tapped Horn ist sie immer ein Rohr
+  final th = cfg.startsWith('TH'), lrc = rohr || belegt || zu && port || th && port ? _z(C, 'Lrc') : 0.0;
   final ang = double.tryParse((A['Ang'] ?? '2.0 x Pi').split('x').first.trim()) ?? (throw Fehler(meldung('Abstrahlwinkel "{0}" wird nicht gelesen', [A['Ang']])));
-  if (port && cfg != 'Nd') throw Fehler(meldung('Einen Port der Rueckkammer (Ap, Lpt) gibt es hier nur beim Bassreflex und beim Horn mit Treiber am Hals'));
-  if (vtc > 0 && !(const ['Nd', 'CH', 'CH1'].contains(cfg) && ss.isNotEmpty)) throw Fehler(meldung('Vorkammer Vtc wird nur beim Horn mit Treiber am Hals gelesen'));
+  if (port && !(cfg == 'Nd' || cfg.startsWith('OD') || th)) throw Fehler(meldung('Einen Port (Ap, Lpt) gibt es hier nur beim Bassreflex, beim Horn und beim Tapped Horn'));
+  if (vtc > 0 && (ss.isEmpty || cfg.startsWith('PH'))) throw Fehler(meldung('Vorkammer Vtc wird nur bei Hoernern gelesen'));
+  // Vorkammer mit Kanal zum Horn. Unmasked ist auch sie ein Rohr mit dem Querschnitt Atc, beim Tapped Horn immer
+  final vorn = {if (vtc > 0) 'vtc': vtc, if (vtc > 0 && (rohr || th) && _z(C, 'Atc') > 0) 'atc': _z(C, 'Atc'), if (vtc > 0 && _z(C, 'Ap1') > 0) ...{'ap': _z(C, 'Ap1'), 'lp': _z(C, 'Lp')}};
+  // Guete QL steckt im Feld Cir. [sonst]: Hornresp nimmt das, solange dort noch ein Hornwert steht
+  double guete([double? sonst]) {
+    final cir = _z(A, 'Cir', -170), ql = cir <= -300.5 ? 0.0 : rund((-cir - 100) / 10, 2)!;
+    if (ql >= 0 && ql <= 20) return ql;
+    return sonst ?? (throw Fehler(meldung('Hornresp-Datei: Guete QL nicht lesbar')));
+  }
+
   final String typ;
   final Json b;
   if (_familie[cfg] case final t?) {
@@ -124,16 +136,14 @@ double _z(Map<String, String> o, String k, [double sonst = 0]) {
     if (ss.isEmpty || horn2 == null) throw Fehler(meldung('Compound Horn ohne vollstaendige Hoerner wird nicht gelesen'));
     if (lrc != 0) throw Fehler(meldung('Compound Horn: Kammer hinten nur als reines Volumen (rear_chamber "volume")'));
     typ = 'ch';
-    b = {'tap': cfg == 'CH1' ? 1 : 0, 'vtc': vtc, 'vrc': vrc, ...horn2, if (vtc > 0 && _z(C, 'Ap1') > 0) 'ap': _z(C, 'Ap1'), if (vtc > 0 && _z(C, 'Ap1') > 0) 'lp': _z(C, 'Lp')};
+    b = {'tap': cfg == 'CH1' ? 1 : 0, 'vtc': vtc, 'vrc': vrc, ...horn2, if (vtc > 0) ...vorn}..remove(rohr ? '' : 'atc');
   } else if (ss.isEmpty) {
     if (vrc <= 0 || cfg != 'Nd') throw Fehler(meldung('Ohne Horn und ohne Rueckkammer (Schallwand) wird noch nicht gelesen'));
     typ = port ? 'br' : 'closed';
     if (port) {
-      // innere Endkorrektur wie Hornresp: 0,1952 pi r, auf den Raumwinkel umgerechnet. Guete QL steckt im Feld Cir
-      final cir = _z(A, 'Cir', -170), ql = cir <= -300.5 ? 0.0 : rund((-cir - 100) / 10, 2)!;
-      if (!(ql >= 0 && ql <= 20)) throw Fehler(meldung('Hornresp-Datei: Guete QL nicht lesbar'));
+      // innere Endkorrektur wie Hornresp: 0,1952 pi r, auf den Raumwinkel umgerechnet
       b = {
-        'vb': vrc, 'np': 1, 'd': m.sqrt(4 * _z(C, 'Ap') / m.pi), 'lp': _z(C, 'Lpt'), 'ql': ql, //
+        'vb': vrc, 'np': 1, 'd': m.sqrt(4 * _z(C, 'Ap') / m.pi), 'lp': _z(C, 'Lpt'), 'ql': guete(), //
         'ek': _z(S, 'End Correction Flag', 1) != 0 ? rund(.1952 * m.pi * m.sqrt(2 / ang), 6) : 0,
       };
     } else {
@@ -141,14 +151,14 @@ double _z(Map<String, String> o, String k, [double sonst = 0]) {
     }
   } else if (cfg == 'Nd') {
     typ = 'horn';
-    b = {'vrc': vrc, 'lrc': lrc, 'vtc': vtc};
+    b = {'vrc': vrc, 'lrc': lrc, 'vtc': vtc, ...vorn};
   } else if (cfg.startsWith('OD')) {
     typ = 'od';
-    b = {'vrc': vrc, 'lrc': lrc, 'tap': const {'OD': 1, 'OD1': 2, 'OD2': 3}[cfg]};
+    b = {'vrc': vrc, 'lrc': lrc, 'tap': const {'OD': 1, 'OD1': 2, 'OD2': 3}[cfg], ...vorn};
   } else if (cfg.startsWith('TH')) {
-    if (vrc > 0) throw Fehler(meldung('Tapped Horn mit Kammer wird noch nicht gelesen'));
     typ = 'th';
-    b = {'tap1': 1, 'tap2': cfg == 'TH1' || ss.length == 3 ? 2 : 3};
+    // ohne Port rechnet Hornresp beim Tapped Horn keine Kammer
+    b = {'tap1': 1, 'tap2': cfg == 'TH1' || ss.length == 3 ? 2 : 3, ...vorn, if (port) ...{'vrc': vrc, 'lrc': lrc, 'pa': _z(C, 'Ap'), 'pl': _z(C, 'Lpt')}};
   } else {
     final w = R['CHAMBER']!.take(6).toList(), k = [for (final x in w) x.$1];
     final f = [for (final i in const [1, 3, 5]) const ['Con', 'Exp', 'Par'].indexOf(k.elementAtOrNull(i) ?? '')];
@@ -160,7 +170,9 @@ double _z(Map<String, String> o, String k, [double sonst = 0]) {
   }
   if (ss.isNotEmpty) b.addAll({'a0': a0, 'segs': ss});
   if (zu && (typ == 'horn' || typ == 'od')) b['zu'] = 1;
-  if (port && typ == 'horn') b.addAll({'pa': _z(C, 'Ap'), 'pl': _z(C, 'Lpt'), 'pq': 0});
+  if (port && (typ == 'horn' || typ == 'od')) {
+    b.addAll({'pa': _z(C, 'Ap'), 'pl': _z(C, 'Lpt'), 'pq': zu && vrc == 0 && typ == 'od' ? guete(7) : 0});
+  }
   if (belegt) {
     if (!const ['closed', 'horn', 'od'].contains(typ)) throw Fehler(meldung('Eine Rueckkammer mit Daemmstoff (Fr, Tal) wird bei dieser Bauform noch nicht gelesen'));
     b.addAll({'fr': _z(C, 'Fr'), 'tal': _z(C, 'Tal'), 'lrc': lrc});
@@ -173,8 +185,9 @@ double _z(Map<String, String> o, String k, [double sonst = 0]) {
   final semi = _z(S, 'Semi-Inductance Model Flag') != 0, daempf = _z(S, 'Damping Model Flag') != 0, V = teil('ADVANCED'), T2 = semi ? V : T;
   final drv = {
     'label': 'Treiber aus Hornresp-Datei', 're': _z(T2, semi ? "Re'" : 'Re'), 'le': _z(T2, 'Le'), 'bl': _z(T, 'Bl'), 'mmd': _z(T, 'Mmd'), 'cms': _z(T, 'Cms') * 1e3, //
-    'rms': _z(daempf ? V : T, 'Rms'), 'sd': _z(T, 'Sd'), 'xmax': oder(_z(X, 'Xmax'), 5), 'pe': oder(_z(X, 'Pmax'), 100), 'n': int.parse(anzahl[1]!),
-    'wiring': anzahl[2] == 'S' ? 'seriell' : 'parallel',
+    'rms': _z(daempf ? V : T, 'Rms'), 'sd': _z(T, 'Sd'), 'xmax': oder(_z(X, 'Xmax'), 5), 'pe': oder(_z(X, 'Pmax'), 100), 'n': nReihe * nParallel,
+    'wiring': nReihe == 1 ? 'parallel' : nParallel == 1 ? 'seriell' : '${nReihe}s',
+    if (anzahl[5] != null) 'iso': anzahl[5] == 's' ? 2 : 1,
     if (semi) ...{'leb': _z(V, 'Leb'), 'ke': _z(V, 'Ke'), 'rss': _z(V, 'Rss')},
     if (daempf) 'ams': _z(V, 'Ams') * 1e3,
     if (_z(S, 'Lossy Inductance Model Flag') != 0) 'vl': 1,
@@ -352,9 +365,9 @@ double? grenzfrequenz(double s1, double s2, double cm, String form, {double t = 
   double w(String k) => zahl(b, k);
   Never stop(String x) => throw Fehler(x);
   final fam = {for (final e in _familie.entries) e.value: e.key};
-  final n = zahl(D, 'n').toInt(), seriell = D['wiring'] == 'seriell', ang = raumwinkel(d);
+  final n = zahl(D, 'n').toInt(), nr = inReihe(D), np = n ~/ nr, ang = raumwinkel(d);
   if (t == 'pf') stop(meldung('Die vereinfachte Paraflex gibt es in Hornresp nicht. Nimm dafuer die Bauform ph (PH1 bis PH4).'));
-  if (n > 9) stop(meldung('Hornresp nimmt hoechstens 9 Treiber.'));
+  if (nr > 9 || n / nr > 9) stop(meldung('Hornresp nimmt hoechstens 9 Treiber.'));
   List<Json> kette(String li, String an) {
     final out = <Json>[];
     num a = b[an] ?? 0;
@@ -393,9 +406,9 @@ double? grenzfrequenz(double s1, double s2, double cm, String form, {double t = 
   var W = {for (final k in ['re', 'le', 'leb', 'ke', 'rss', 'bl', 'mmd', 'cms', 'rms', 'ams', 'sd', 'pe', 'xmax']) k: drv(k)};
   if (cfg != 'Nd' && n > 1) {
     note.add(meldung('Mehrere Treiber sind als ein gleichwertiger Treiber eingetragen.'));
-    final el = seriell ? n.toDouble() : 1 / n;
+    final el = nr / np;
     W = {
-      ...W, for (final k in ['re', 'le', 'leb', 'ke', 'rss']) k: drv(k) * el, 'bl': drv('bl') * (seriell ? n : 1), //
+      ...W, for (final k in ['re', 'le', 'leb', 'ke', 'rss']) k: drv(k) * el, 'bl': drv('bl') * nr, //
       for (final k in ['mmd', 'rms', 'sd', 'pe']) k: drv(k) * n, 'cms': drv('cms') / n, 'ams': drv('ams') / n,
     };
   }
@@ -475,13 +488,27 @@ double? grenzfrequenz(double s1, double s2, double cm, String form, {double t = 
         final f6 = const ['Con', 'Exp', 'Par'][w('f6').toInt()], f7 = const ['Con', 'Exp', 'Par'][w('f7').toInt()];
         K.addAll([('S6', _n2(w('s6'))), (f6, _n2(w('l5'))), ('S8', _n2(w('s8'))), (f6, _n2(w('l6'))), ('S9', _n2(w('s9'))), (f7, _n2(w('l7')))]);
       default:
-        final v = rueckOffen(b) ? 0.0 : w('vrc'), port = v > 0 && w('pa') > 0;
+        final v = rueckOffen(b) ? 0.0 : w('vrc'), versetzt = t == 'od' && w('zu') > 0, port = (v > 0 || versetzt) && w('pa') > 0, k = w('vtc') > 0 && w('ap') > 0;
+        if (k && port) stop(meldung('Hornresp nimmt entweder den Kanal der Vorkammer oder den Port der Kammer, nicht beides.'));
+        if (t == 'th') {
+          if (v > 0 && !port) stop(meldung('Hornresp kennt die Kammer beim Tapped Horn nur mit Port.'));
+          // Hornresp rechnet die Kammern hier immer als Rohr. Ein sehr kurzes wirkt wie ein reines Volumen
+          K.addAll([
+            ('Vrc', _n2(v)), ('Lrc', _n2(v > 0 ? zahl(b, 'lrc') > 0 ? w('lrc') : 1 : 0)), //
+            if (port) ...[('Ap', _n2(w('pa'))), ('Lpt', _n2(zahl(b, 'pl', 20)))] else if (k) ...[('Ap1', _n2(w('ap'))), ('Lp', _n2(zahl(b, 'lp', 5)))] else ...const [('Fr', '0.00'), ('Tal', '0.00')],
+            vtc[0], ('Atc', _n2(w('atc') > 0 ? w('atc') : w('vtc') * 1000)),
+          ]);
+          break;
+        }
         if (v == 0 && w('vrc') > 0) note.add(meldung('Die Rueckkammer fehlt in der Datei, bei geschlossener Muendung strahlt die Rueckseite frei.'));
         K.addAll([('Vrc', _n2(v)), ('Lrc', _n2(v > 0 ? quer(v, w('lrc')) : 0))]);
         if (port) {
           K.addAll([('Ap', _n2(w('pa'))), ('Lpt', _n2(zahl(b, 'pl', 20)))]);
-          cir = '-301.00';
-          if (w('pq') > 0) note.add(meldung('Hornresp rechnet das Horn mit Port ohne Undichtigkeit.'));
+          cir = versetzt && v == 0 && w('pq') > 0 && w('pq') <= 20 ? _n2(-100 - 10 * w('pq')) : '-301.00';
+          if (w('pq') > 0 && cir == '-301.00') note.add(meldung('Hornresp rechnet das Horn mit Port ohne Undichtigkeit.'));
+        } else if (k) {
+          K.addAll([('Ap1', _n2(w('ap'))), ('Lp', _n2(zahl(b, 'lp', 5)))]);
+          if (schicht) note.add(meldung('Daemmung der Kammer ist nicht enthalten.'));
         } else {
           K.addAll(v > 0 ? belag() : const [('Fr', '0.00'), ('Tal', '0.00')]);
         }
@@ -501,13 +528,14 @@ double? grenzfrequenz(double s1, double s2, double cm, String form, {double t = 
   if ([...seg, ...seg2].any((s) => zahl(s, 'fr') > 0 && zahl(s, 'fa', 100) < 0)) note.add(meldung('Pruefe die Fuellung, der negative Anteil heisst vom Ende her.'));
   const um = {'ä': 'ae', 'ö': 'oe', 'ü': 'ue', 'Ä': 'Ae', 'Ö': 'Oe', 'Ü': 'Ue', 'ß': 'ss'};
   z.addAll(['Comment = ${kuerze((d['name'] as String).replaceAllMapped(RegExp(r'[^\x20-\x7e]'), (x) => um[x[0]] ?? ' '), 45)}', '']);
+  final od = t == 'od' && w('zu') > 0 && w('pa') > 0; // dort steckt die Guete QL
   final fta = cfg.startsWith('OD') || cfg.startsWith('PH') || cfg.startsWith('CH');
   sek('RADIATION, SOURCE AND MOUTH PARAMETER VALUES', [
     ('Ang', '${ang < 1 && ang != .5 ? ang.toStringAsFixed(2) : ang.toStringAsFixed(1)} x Pi'), ('Eg', _n2(zahl(E, 'u'))), ('Rg', _n2(zahl(E, 'rg'))), //
-    fam.containsKey(t) ? ('QL', '7.00') : (fta ? 'Fta' : 'Cir', fta ? '0.00' : cir ?? '1.00'),
+    fam.containsKey(t) ? ('QL', '7.00') : (fta && !od ? 'Fta' : 'Cir', fta && !od ? '0.00' : cir ?? '1.00'),
   ]);
   sek('HORN PARAMETER VALUES', H);
-  final nd = cfg == 'Nd' && n > 1 ? '$n${seriell ? 'S' : 'P'}' : '1', semi = W['leb']! > 0 || W['ke']! > 0 || W['rss']! > 0, fdd = W['ams']! > 0;
+  final nd = cfg == 'Nd' && n > 1 ? (nr == 1 ? '${n}P' : np == 1 ? '${n}S' : '${np}P ${nr}S') : '1', semi = W['leb']! > 0 || W['ke']! > 0 || W['rss']! > 0, fdd = W['ams']! > 0;
   sek('TRADITIONAL DRIVER PARAMETER VALUES', [
     ('Sd', _n2(W['sd']!)), ('Bl', _n2(W['bl']!)), ('Cms', _sci(W['cms']! / 1e3)), ('Rms', _n2(W['rms']!)), ('Mmd', _n2(W['mmd']!)), ('Le', _n2(W['le']!)), ('Re', _n2(W['re']!)), //
     (cfg, cfg.startsWith('OD') || cfg.startsWith('TH') ? cfg : nd),

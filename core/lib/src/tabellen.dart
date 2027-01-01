@@ -285,6 +285,15 @@ const _eckig = {
   'pb': Feld('Eckiger Port: Breite innen je Port, 0 = rund mit Durchmesser d', 'cm', 0, 100000, 0),
   'ph': Feld('Eckiger Port: Hoehe innen je Port, 0 = rund mit Durchmesser d', 'cm', 0, 100000, 0),
 };
+const _hals = {
+  'ap': Feld('Kanal Vorkammer zum Horn, Flaeche, 0 = keiner', 'cm²', 0, 100000, 0),
+  'lp': Feld('Kanal Vorkammer zum Horn, Laenge', 'cm', 0.01, 100000, 5),
+};
+const _vorkammer = {
+  'vtc': Feld('Vorkammer zwischen Membran und Horn', 'L', 0, 1000, 0),
+  'atc': Feld('Querschnitt der Vorkammer, 0 = reines Volumen', 'cm²', 0, 100000, 0),
+  ..._hals,
+};
 const typZusatz = <String, Map<String, Feld>>{
   'br': _eckig,
   'bp': _eckig,
@@ -292,13 +301,28 @@ const typZusatz = <String, Map<String, Feld>>{
   'pm': {'mz': Feld('Zusatzmasse der Passivmembran je Stueck', 'g', 0, 100000, 0)},
   'horn': {
     'atc': Feld('Querschnitt der Vorkammer, 0 = reines Volumen', 'cm²', 0, 100000, 0),
+    ..._hals,
     'tal': _tal,
     'zu': _zu,
     'pa': Feld('Port der Rueckkammer, 0 = keiner', 'cm²', 0, 100000, 0),
     'pl': Feld('Laenge dieses Ports', 'cm', 0.01, 100000, 20),
     'pq': Feld('Undichtigkeit QL der Rueckkammer mit Port, 0 = dicht', '', 0, 100, 0),
   },
-  'od': {'tal': _tal, 'zu': _zu},
+  'od': {
+    ..._vorkammer,
+    'tal': _tal,
+    'zu': _zu,
+    'pa': Feld('Port der Rueckkammer, bei geschlossener Muendung Port vor dem letzten Abschnitt, 0 = keiner', 'cm²', 0, 100000, 0),
+    'pl': Feld('Laenge dieses Ports', 'cm', 0.01, 100000, 20),
+    'pq': Feld('Undichtigkeit QL der Rueckkammer mit Port, 0 = dicht', '', 0, 100, 0),
+  },
+  'th': {
+    ..._vorkammer,
+    'vrc': Feld('Kammer hinter der Membran, 0 = keine', 'L', 0, 100000, 0),
+    'lrc': Feld('Tiefe dieser Kammer, 0 = reines Volumen', 'cm', 0, 100000, 0),
+    'pa': Feld('Port dieser Kammer ins Horn, 0 = Kammer sitzt direkt am Horn', 'cm²', 0, 100000, 0),
+    'pl': Feld('Laenge dieses Ports', 'cm', 0.01, 100000, 20),
+  },
   'ch': {'atc': Feld('Querschnitt der Vorkammer, 0 = reines Volumen', 'cm²', 0, 100000, 0)},
   'ph': {
     'f6': Feld('Form der Abschnitte 5 und 6: 0 = konisch, 1 = exponentiell, 2 = parabolisch', '', 0, 2, 0),

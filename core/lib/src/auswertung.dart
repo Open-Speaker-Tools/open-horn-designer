@@ -179,7 +179,7 @@ double richtwirkung(Json d, double f, double grad) {
 /// Leistungskompression (dB) bei hoechstem Pegel: Die Spule wird warm, Re steigt um 0,39 % je Kelvin. drv.dt = Erwaermung bei Pe (Standard 200 K).
 List<double> kompression(Json d, List<double> f) {
   final D = ersatztreiber(d['drv']), dt = zahl(D, 'dt') > 0 ? zahl(D, 'dt') : 200.0, R = Rechner(f), n = netz(d), u = umgebung(d), F = f.length;
-  final k0 = R.rechne(n, u, alles: true), h = Float64List(F)..fillRange(0, F, 1), nT = zahl(D, 'n'), teiler = u.boxen * (nT > 1 && D['wiring'] != 'seriell' ? nT : 1);
+  final k0 = R.rechne(n, u, alles: true), h = Float64List(F)..fillRange(0, F, 1), teiler = u.boxen * zahl(D, 'n', 1) / inReihe(D);
   for (var z = 0; z < 8; z++) {
     final M = R.rechne(n, u.mitHeiss(h), alles: true).mehr!;
     for (var i = 0; i < F; i++) {

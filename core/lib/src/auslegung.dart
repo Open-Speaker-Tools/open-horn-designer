@@ -27,7 +27,7 @@ Json auslegen(Json d0, [double f = 40]) {
   double r(double x, [int stellen = 0]) => double.parse(x.toStringAsFixed(stellen));
   double vol(double x, double min) => r(m.min(3000, m.max(min, x)), 1);
   final qts = T.qts.toStringAsFixed(2).replaceFirst('.', ',');
-  b.removeWhere((k, _) => const ['atc', 'pa', 'pl', 'pq', 'zu'].contains(k) || typ != 'od' && k == 'tal' || typ == 'closed' && k == 'lrc');
+  b.removeWhere((k, _) => const ['atc', 'ap', 'lp', 'pa', 'pl', 'pq', 'zu'].contains(k) && !(k == 'lp' && typ == 'br') || const ['od', 'th'].contains(typ) && k == 'vtc' || typ == 'th' && const ['vrc', 'lrc'].contains(k) || typ != 'od' && k == 'tal' || typ == 'closed' && k == 'lrc');
   for (final k in ['fill', 'fr', 'lrc']) if (b.containsKey(k) && typ != 'od') b[k] = 0;
   switch (typ) {
     case 'closed':

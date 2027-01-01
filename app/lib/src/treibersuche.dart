@@ -196,12 +196,12 @@ class _TreibersucheDialogState extends State<TreibersucheDialog> {
   static List<Vorgabefeld> _felder(bool fest) => [for (final x in vorgabefelder) if (!fest || x.k != 'v') x, feldEndstufe, if (fest) ...einbaufelder];
   static bool _passt(Treffer t) => t.fund.verstoss == 0;
 
-  static String _anzahlText((int, String) x) => x.$1 == 1 ? tr('1 Treiber') : x.$2 == 'seriell' ? tr('{0} Treiber in Reihe', [x.$1]) : tr('{0} Treiber parallel', [x.$1]);
+  static String _anzahlText((int, String) x) => x.$1 == 1 ? tr('1 Treiber') : x.$2 == 'seriell' ? tr('{0} Treiber in Reihe', [x.$1]) : x.$2 != 'parallel' ? tr('{0} Treiber, {1}', [x.$1, schaltungstext(x.$1, x.$2)]) : tr('{0} Treiber parallel', [x.$1]);
 
   @override
   Widget build(BuildContext context) {
     final a = App.von(context), n = s.auswahl(a).length, laeuft = _anteil != null, l = s.treffer ?? const <Treffer>[], fest = s.festBei(a);
-    const mehrere = [(1, 'parallel'), (2, 'parallel'), (2, 'seriell'), (4, 'parallel'), (4, 'seriell')];
+    const mehrere = [(1, 'parallel'), (2, 'parallel'), (2, 'seriell'), (4, 'parallel'), (4, '2s'), (4, 'seriell')];
     return Dialograhmen(tr('Passende Treiber finden'),
         breit: true,
         text: fest
