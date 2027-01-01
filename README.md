@@ -12,6 +12,9 @@
 
 Bass horns, tapped horns, Paraflex and subwoofers. A free Hornresp alternative for Mac, Windows and Linux.
 
+**Our goal: community-driven, open-source software for speaker building.**<br>
+Want to help design the speaker building tools of your dreams? **[Join the Discord](https://discord.gg/HHF4FhNdEd)**
+
 **English** | [Deutsch](README.de.md)
 
 [![Tests](https://github.com/Open-Speaker-Tools/open-horn-designer/actions/workflows/bauen.yml/badge.svg?branch=main)](https://github.com/Open-Speaker-Tools/open-horn-designer/actions/workflows/bauen.yml)
@@ -314,7 +317,7 @@ The time depends on your computer and on the number of dimensions you vary.
 
 Open Horn Designer is still a work in progress. Tell us what is wrong, what is missing and what you like: it decides what comes next.
 
-**[Join us on Discord](https://discord.gg/HHF4FhNdEd)** to develop Open Horn Designer further together and build the speaker design tools we have always wanted. Ask questions, suggest features and show what you are building. You can still report bugs on GitHub.
+Open Horn Designer is the first tool of a community-driven, open-source project for speaker building. **[Join the Discord](https://discord.gg/HHF4FhNdEd)** to develop it further together and plan the next ones: bring your ideas, ask questions and show what you are building. You can still report bugs on GitHub.
 
 In the app, click “Feedback” at the bottom left, write your message and choose GitHub or email. The app version and your system are already filled in, and nothing is sent until you press send yourself.
 

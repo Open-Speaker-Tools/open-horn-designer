@@ -170,6 +170,7 @@ for s, T in SPRACHEN.items():
 </div>
 <main>
 <div class="breit gross">{bild('entwurf', s, w, 2720, 1760, T['bild_entwurf'], True)}<div class="text quer">{kopf('entwurf')}</div>{karten('entwerfen')}</div>
+<section class="breit" id="discord"><div class="text">{kopf('mitmachen')}<div class="tun"><a class="knopf" href="{DISCORD}">{T['mitmachen'][2]}</a></div></div></section>
 <section class="breit"><div class="text">{kopf('formen')}</div>{bauformen(s)}</section>
 <section class="breit"><div class="text">{kopf('treiber')}</div>{karten('auswaehlen')}</section>
 <section class="breit"><div class="text">{kopf('suche')}</div>{karten('suchen', T['spiel_klein'])}</section>
@@ -180,7 +181,7 @@ for s, T in SPRACHEN.items():
 <section class="breit einrichten"><h3>{T['einrichten'][0]}</h3><ol>{schritte}</ol>{VERBINDEN}<p class="lokal">{f(T['einrichten'][2])}</p></section>
 </div>
 <section class="breit spalten"><div><h2>{T['hornresp'][0]}</h2>{f(T['hornresp'][1])}</div><div><h2>{T['gleich'][0]}</h2>{T['gleich'][1]}{tabelle(T['gleich'][2], T['gleich'][3])}{f(T['gleich'][4])}</div></section>
-<section class="breit paar" id="feedback"><div class="text">{kopf('feedback')}<p>{T['feedback'][5]}</p><p>{T['feedback'][2]}</p><div class="tun"><a class="knopf" href="{DISCORD}">{T['feedback'][6]}</a><a class="knopf leer" href="{REPO}/issues/new/choose">{T['feedback'][3]}</a><a class="knopf leer" href="mailto:{POST}?subject=Open%20Horn%20Designer">{T['feedback'][4]}</a></div></div><div class="vorfuehrung">{film('feedback', s, w, T['aufnahme'] + 'Feedback')}<p class="klein">{spiel}</p></div></section>
+<section class="breit paar" id="feedback"><div class="text">{kopf('feedback')}<p>{T['feedback'][2]}</p><div class="tun"><a class="knopf" href="{DISCORD}">{T['mitmachen'][2]}</a><a class="knopf leer" href="{REPO}/issues/new/choose">{T['feedback'][3]}</a><a class="knopf leer" href="mailto:{POST}?subject=Open%20Horn%20Designer">{T['feedback'][4]}</a></div></div><div class="vorfuehrung">{film('feedback', s, w, T['aufnahme'] + 'Feedback')}<p class="klein">{spiel}</p></div></section>
 <section class="breit laden" id="download"><div class="text"><h2>{T['laden']}</h2>{f(T['laden_da' if da else 'laden_fehlt'])}<div class="tun">{laden}</div></div><div class="text"><p>{T['stern_text']}</p>{stern}</div></section>
 {start}</main>
 <footer><div class="breit"><ul>{links(T['fuss_links'])}</ul><p>{T['fuss']}</p></div></footer>
